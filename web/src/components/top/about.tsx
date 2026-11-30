@@ -104,6 +104,17 @@ export function About() {
                   にご連絡お願いします。
                 </p>
               </div>
+
+              {siteConfig.operationPolicies.length > 0 && (
+                <div className="flex flex-col gap-1 text-[13px] leading-relaxed text-mirai-text-secondary">
+                  <p className="font-semibold">運営のルール</p>
+                  <ul className="list-disc pl-5">
+                    {siteConfig.operationPolicies.map((policy) => (
+                      <li key={policy}>{policy}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
           )}
         </div>
