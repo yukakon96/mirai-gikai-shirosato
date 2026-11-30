@@ -30,7 +30,7 @@ export default function PrivacyPage() {
     >
       <Container className="space-y-8">
         <p className="text-sm text-mirai-text-muted">
-          最終更新日：2026年3月24日
+          最終更新日：2026年11月30日
         </p>
 
         <section className="space-y-4">
@@ -59,7 +59,7 @@ export default function PrivacyPage() {
               "本サービスの安全な運営に必要な不正対策",
               "本サービスの改善・新規開発",
               // 政党が運営主体の場合のみ政策立案を利用目的に含める
-              ...(siteConfig.managingParty ? ["運営者における政策立案"] : []),
+              ...(siteConfig.managingParty ? ["運営者による政策立案"] : []),
               "本サービスに係る情報提供",
               "上記の各利用目的に必要な各種調査・分析",
               "「3. 第三者への情報提供について」に定める場合における第三者への開示・提供",
@@ -107,7 +107,7 @@ export default function PrivacyPage() {
           <LegalParagraph>
             {env.analytics.gaTrackingId
               ? "当ウェブサイトでは、利便性向上とアクセス解析（Googleアナリティクス等）のためにCookieを使用しています。これらは匿名で収集され、個人を特定するものではありません。"
-              : "当ウェブサイトでは、利便性向上のためにCookie等を使用することがあります。アクセス解析ツールは使用していません。"}
+              : "当ウェブサイトでは、利便性向上のためにCookie等を使用することがあります。Googleアナリティクス等のアクセス解析ツールは使用していません。表示速度の計測（Vercel Speed Insights）のため、ページの読み込みに関する情報を送信することがありますが、個人を特定するものではありません。"}
           </LegalParagraph>
         </section>
 

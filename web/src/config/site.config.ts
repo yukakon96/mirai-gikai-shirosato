@@ -125,7 +125,8 @@ export const siteConfig = {
     disclosure: "運営者は城里町在住の個人です。" as string,
   },
   /**
-   * 運営のルール（トップの「運営について」に箇条書きで表示。空配列なら表示しない）
+   * 運営のルール（トップの「運営について」の免責表記の下に箇条書きで表示。
+   * 免責表記は非公式運営時＝features.showTeamMiraiSection が false のときだけ出る。空配列なら表示しない）
    * 選挙期間中の運用など、運営者が自ら決めたルールを書く。
    */
   operationPolicies: [

@@ -23,12 +23,13 @@ export default function TermsPage() {
     >
       <Container className="space-y-10">
         <LegalParagraph className="text-right">
-          最終更新日：2026年3月24日
+          最終更新日：2026年11月30日
         </LegalParagraph>
 
         <LegalParagraph>
           {siteConfig.siteName}
-          （以下「本サービス」といいます。）をご利用いただく場合、以下の規約に同意いただいたものとみなします。
+          （以下「本サービス」といいます。）は、{siteConfig.operator.name}
+          （以下「運営者」といいます。）が運営しています。本サービスをご利用いただく場合、以下の規約に同意いただいたものとみなします。
         </LegalParagraph>
 
         <section className="space-y-4">
@@ -116,7 +117,7 @@ export default function TermsPage() {
                       内部分析利用：
                     </span>
                     {siteConfig.managingParty
-                      ? "本人が公開に同意しなかったデータについても、運営者においてサービス向上や政策検討の目的で共有・活用されるものとし、ユーザーはこれに同意するものとします。"
+                      ? "本人が公開に同意しなかったデータについても、運営者の組織内でサービス向上や政策検討の目的で共有・活用されるものとし、ユーザーはこれに同意するものとします。"
                       : "本人が公開に同意しなかったデータについても、運営者においてサービス向上の目的で活用されるものとし、ユーザーはこれに同意するものとします。"}
                   </>
                 ),
