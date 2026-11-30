@@ -23,7 +23,7 @@ export function ExpertRegistrationBanner({
           </h3>
           <p className="text-[15px] text-gray-800">
             現場の知見を議案に活かすため、登録をいただいた方には、今後
-            {siteConfig.managingParty || siteConfig.operator.name}
+            {siteConfig.managingParty || "運営者"}
             から追加のインタビューをお願いする場合があります。
           </p>
         </div>
