@@ -33,6 +33,12 @@ export default function PrivacyPage() {
           最終更新日：2026年11月30日
         </p>
 
+        <LegalParagraph>
+          {siteConfig.siteName}
+          は、{siteConfig.operator.name}
+          （以下「運営者」といいます。）が運営しています。本ポリシーは、運営者による個人情報の取り扱いを定めるものです。
+        </LegalParagraph>
+
         <section className="space-y-4">
           <LegalSectionTitle>1. 個人情報の定義</LegalSectionTitle>
           <LegalParagraph>
@@ -107,7 +113,9 @@ export default function PrivacyPage() {
           <LegalParagraph>
             {env.analytics.gaTrackingId
               ? "当ウェブサイトでは、利便性向上とアクセス解析（Googleアナリティクス等）のためにCookieを使用しています。これらは匿名で収集され、個人を特定するものではありません。"
-              : "当ウェブサイトでは、利便性向上のためにCookie等を使用することがあります。Googleアナリティクス等のアクセス解析ツールは使用していません。表示速度の計測（Vercel Speed Insights）のため、ページの読み込みに関する情報を送信することがありますが、個人を特定するものではありません。"}
+              : "当ウェブサイトでは、利便性向上のためにCookie等を使用することがあります。Googleアナリティクス等のアクセス解析ツールは使用していません。"}
+            表示速度の計測（Vercel Speed
+            Insights）のため、ページの読み込みに関する情報を送信することがありますが、個人を特定するものではありません。
           </LegalParagraph>
         </section>
 
