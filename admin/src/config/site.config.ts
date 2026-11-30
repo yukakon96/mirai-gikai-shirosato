@@ -24,5 +24,5 @@ export const siteConfig = {
    * fork 先の議会で実際に使われている会派名を列挙すること。
    */
   councilFactionExamples:
-    "会派の届出なし（議員名簿の党派は無所属・公明党・日本共産党）",
+    "城里町議会には会派の届出がないため、会派見解は収集不要。factionStances は空配列で返す",
 } as const;

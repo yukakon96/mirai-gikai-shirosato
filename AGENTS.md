@@ -60,8 +60,8 @@ git worktree prune
 gh pr create --base main ...
 ```
 
-> 通常の fork では `main` のまま変更不要です。複数の地域版を同じマシンで扱う場合のみ、
-> `../mirai-gikai-shirosato-worktree.nosync/` を `../mirai-gikai-<地域>-worktree/` 等に変更してください。
+> 通常の fork では `main` のまま変更不要です。
+> 城里町版では、運営者の Mac のデスクトップが iCloud 同期の対象のため、worktree の置き場所を `../mirai-gikai-shirosato-worktree.nosync/`（`.nosync` で同期の対象外）に変更済みです。
 > 既存の別用途 fork に別ブランチで足した場合のみ、このファイル・`.github/workflows/`・`.claude/` 内の `main` をそのブランチ名に置き換えてください。
 
 ### セルフレビュー必須
