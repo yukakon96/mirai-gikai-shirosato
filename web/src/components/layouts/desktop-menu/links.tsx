@@ -62,7 +62,7 @@ export function DesktopMenuLinks() {
           lineHeight: "1.48em",
         }}
       >
-        © 2025 {siteConfig.operator.name}
+        © {siteConfig.siteName}
       </p>
     </div>
   );

@@ -37,16 +37,16 @@ const faqs: FaqItem[] = [
         いいえ、{siteConfig.siteName}
         はチームみらいの公式サービスではありません。「チームみらい」が開発・公開した「みらい議会」をベースに、有志が独自に運営している非公式サービスです。
         <br />
-        ご意見・不具合等は、チームみらい公式ではなく、開発者（
+        ご意見・不具合等は、チームみらい公式ではなく、
         <a
           href={siteConfig.operator.contactUrl}
           target="_blank"
           rel="noreferrer"
           className="underline underline-offset-2"
         >
-          {siteConfig.operator.name}
+          運営者
         </a>
-        ）にご連絡ください。
+        にご連絡ください。
       </>
     ),
   },
@@ -87,16 +87,15 @@ const faqs: FaqItem[] = [
     question: "不具合や意見はどこに連絡すればいいですか？",
     answer: (
       <>
-        開発者（
         <a
           href={siteConfig.operator.contactUrl}
           target="_blank"
           rel="noreferrer"
           className="underline underline-offset-2"
         >
-          {siteConfig.operator.name}
+          運営者
         </a>
-        ）までご連絡ください。なお、チームみらいの公式窓口への連絡はご遠慮ください。
+        までご連絡ください。なお、チームみらいの公式窓口への連絡はご遠慮ください。
       </>
     ),
   },
@@ -124,7 +123,7 @@ const faqs: FaqItem[] = [
     question: "「注目の議案」はどのような基準で選ばれているのでしょうか？",
     answer: (
       <>
-        議案の内容や報道の状況などを見ながら、注目度の高い議案を開発者で選定しています。
+        議案の内容や報道の状況などを見ながら、注目度の高い議案を運営者が選定しています。
       </>
     ),
   },
