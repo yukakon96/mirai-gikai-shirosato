@@ -19,6 +19,14 @@ type FaqItem = {
   answer: React.ReactNode;
 };
 
+// 個人情報の注意で案内する、入力を受け付けるAI機能の名前（有効なものだけ）
+const aiInputFeatureLabel = [
+  siteConfig.features.aiChat && "AIチャット",
+  siteConfig.features.aiInterview && "AIインタビュー",
+]
+  .filter(Boolean)
+  .join("・");
+
 const aiChatHistoryFaq: FaqItem = {
   question: "AIアシスタントとの対話履歴はサーバー上に残りますか？",
   answer: (
@@ -99,8 +107,8 @@ const faqs: FaqItem[] = [
           プライバシーポリシー
         </Link>
         をご確認ください。
-        {(siteConfig.features.aiChat || siteConfig.features.aiInterview) &&
-          "AIチャット・インタビュー機能への入力内容には個人情報を含めないようお願いします。"}
+        {aiInputFeatureLabel &&
+          `${aiInputFeatureLabel}への入力内容には個人情報を含めないようお願いします。`}
       </>
     ),
   },
