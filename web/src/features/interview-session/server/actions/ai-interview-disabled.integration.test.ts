@@ -53,9 +53,13 @@ describe.skipIf(siteConfig.features.aiInterview)(
 
     it("fetchMorePublicReports は、公開レポートがある議案でも何も返さない", async () => {
       // 公開レポートを1件持つ議案を作る（止め方を外すと、このレポートが返ってきて落ちる）
-      const user = await createTestUser();
-      const { bill, session } = await createTestInterviewData(user.id);
+      let userId: string | undefined;
+      let billId: string | undefined;
       try {
+        const user = await createTestUser();
+        userId = user.id;
+        const { bill, session } = await createTestInterviewData(user.id);
+        billId = bill.id;
         const { error } = await adminClient.from("interview_report").insert({
           interview_session_id: session.id,
           is_public_by_admin: true,
@@ -71,8 +75,9 @@ describe.skipIf(siteConfig.features.aiInterview)(
           hasMore: false,
         });
       } finally {
-        await cleanupTestBill(bill.id);
-        await cleanupTestUser(user.id);
+        // 途中で失敗しても、作れたものは消す
+        if (billId) await cleanupTestBill(billId);
+        if (userId) await cleanupTestUser(userId);
       }
     });
 
