@@ -7,6 +7,7 @@ import {
   LegalSectionTitle,
 } from "@/components/layouts/legal-page-layout";
 import { siteConfig } from "@/config/site.config";
+import { env } from "@/lib/env";
 
 export const metadata: Metadata = {
   title: `プライバシーポリシー | ${siteConfig.siteName}`,
@@ -29,8 +30,14 @@ export default function PrivacyPage() {
     >
       <Container className="space-y-8">
         <p className="text-sm text-mirai-text-muted">
-          最終更新日：2026年3月24日
+          最終更新日：2026年11月30日
         </p>
+
+        <LegalParagraph>
+          {siteConfig.siteName}
+          は、{siteConfig.operator.name}
+          （以下「運営者」といいます。）が運営しています。本ポリシーは、運営者による個人情報の取り扱いを定めるものです。
+        </LegalParagraph>
 
         <section className="space-y-4">
           <LegalSectionTitle>1. 個人情報の定義</LegalSectionTitle>
@@ -41,7 +48,7 @@ export default function PrivacyPage() {
             items={[
               "氏名、年齢、性別、住所、電話番号、職業、メールアドレス",
               "個人ごとに割り当てられたIDやパスワード、その他識別可能な記号",
-              `当組織の提供するサービスである${siteConfig.siteName}におけるAIインタビュー機能（以下「${interviewFeatureName}」といいます。）を通じて取得される対話ログ、音声データ、および行動履歴`,
+              `運営者の提供するサービスである${siteConfig.siteName}におけるAIインタビュー機能（以下「${interviewFeatureName}」といいます。）を通じて取得される対話ログ、音声データ、および行動履歴`,
               "他の情報と容易に照合することができ、それにより特定の個人を識別できることとなるもの",
             ]}
           />
@@ -50,23 +57,23 @@ export default function PrivacyPage() {
         <section className="space-y-4">
           <LegalSectionTitle>2. 個人情報の収集方法と使用範囲</LegalSectionTitle>
           <LegalParagraph>
-            個人情報をご提供いただく際には、ユーザーの同意に基づいて行うことを原則とします。また、当組織は、以下に定める目的での利用を除き、個人情報を無断で利用することはありません。
+            個人情報をご提供いただく際には、ユーザーの同意に基づいて行うことを原則とします。また、運営者は、以下に定める目的での利用を除き、個人情報を無断で利用することはありません。
           </LegalParagraph>
           <LegalList
             items={[
-              "ユーザーが利用する当組織のサービス（以下「当組織サービス」といいます。）の運営およびそれに伴うユーザーとのやりとり・情報提供",
-              "当組織サービスの安全な運営に必要な不正対策",
-              "当組織サービスの改善・新規開発",
+              "ユーザーが利用する運営者のサービス（以下「本サービス」といいます。）の運営およびそれに伴うユーザーとのやりとり・情報提供",
+              "本サービスの安全な運営に必要な不正対策",
+              "本サービスの改善・新規開発",
               // 政党が運営主体の場合のみ政策立案を利用目的に含める
-              ...(siteConfig.managingParty ? ["当組織における政策立案"] : []),
-              "当組織サービスに係る情報提供",
+              ...(siteConfig.managingParty ? ["運営者による政策立案"] : []),
+              "本サービスに係る情報提供",
               "上記の各利用目的に必要な各種調査・分析",
               "「3. 第三者への情報提供について」に定める場合における第三者への開示・提供",
             ]}
           />
           <LegalParagraph>
             なお、{interviewFeatureName}
-            を通じて当組織が取得した回答内容については、当組織は、以下の通り取り扱います。
+            を通じて運営者が取得した回答内容については、運営者は、以下の通り取り扱います。
           </LegalParagraph>
           <LegalList
             items={[
@@ -83,7 +90,7 @@ export default function PrivacyPage() {
           </LegalParagraph>
           <LegalList
             items={[
-              `「2. 個人情報の収集方法と使用範囲」に定める${interviewFeatureName}を通じて当組織が取得した回答内容の公開`,
+              `「2. 個人情報の収集方法と使用範囲」に定める${interviewFeatureName}を通じて運営者が取得した回答内容の公開`,
               "利用者本人の同意がある場合",
               "統計的なデータなど、個人を特定できない状態で提供する場合",
               "法令に基づく開示請求（裁判所・警察等）があった場合",
@@ -95,14 +102,20 @@ export default function PrivacyPage() {
         <section className="space-y-4">
           <LegalSectionTitle>4. 安全管理措置</LegalSectionTitle>
           <LegalParagraph>
-            個人情報の適切な管理を行うために、責任者を定め、厳正な管理体制を構築しています。AI処理に伴うデータ保管についても、最新のセキュリティ対策を講じます。
+            {siteConfig.managingParty
+              ? "個人情報の適切な管理を行うために、責任者を定め、厳正な管理体制を構築しています。AI処理に伴うデータ保管についても、最新のセキュリティ対策を講じます。"
+              : "個人情報は運営者が責任をもって適切に管理します。AI処理に伴うデータ保管についても、必要なセキュリティ対策を講じます。"}
           </LegalParagraph>
         </section>
 
         <section className="space-y-4">
           <LegalSectionTitle>5. Cookie（クッキー）について</LegalSectionTitle>
           <LegalParagraph>
-            当ウェブサイトでは、利便性向上とアクセス解析（Googleアナリティクス等）のためにCookieを使用しています。これらは匿名で収集され、個人を特定するものではありません。
+            {env.analytics.gaTrackingId
+              ? "当ウェブサイトでは、利便性向上とアクセス解析（Googleアナリティクス等）のためにCookieを使用しています。これらは匿名で収集され、個人を特定するものではありません。"
+              : "当ウェブサイトでは、利便性向上のためにCookie等を使用することがあります。Googleアナリティクス等のアクセス解析ツールは使用していません。"}
+            表示速度の計測（Vercel Speed
+            Insights）のため、ページの読み込みに関する情報を送信することがありますが、個人を特定するものではありません。
           </LegalParagraph>
         </section>
 
@@ -131,7 +144,10 @@ export default function PrivacyPage() {
           </LegalParagraph>
           <LegalParagraph>お問い合わせ窓口</LegalParagraph>
           <LegalParagraph>
-            {siteConfig.operator.name} 個人情報保護管理責任者
+            {siteConfig.operator.name}
+            {siteConfig.managingParty
+              ? " 個人情報保護管理責任者"
+              : "（運営者）"}
           </LegalParagraph>
           <LegalParagraph>
             <a

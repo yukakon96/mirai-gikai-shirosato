@@ -18,7 +18,9 @@ export default function MainGroupLayout({
   return (
     <>
       <SpeedInsights />
-      <GoogleAnalytics gaId={env.analytics.gaTrackingId ?? ""} />
+      {env.analytics.gaTrackingId && (
+        <GoogleAnalytics gaId={env.analytics.gaTrackingId} />
+      )}
       <RubyfulInitializer />
       {(siteConfig.features.aiChat || siteConfig.features.aiInterview) && (
         <AuthGate />
