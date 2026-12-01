@@ -19,6 +19,33 @@ type FaqItem = {
   answer: React.ReactNode;
 };
 
+// 個人情報の注意で案内する、入力を受け付けるAI機能の名前（有効なものだけ）
+const aiInputFeatureLabel = [
+  siteConfig.features.aiChat && "AIチャット",
+  siteConfig.features.aiInterview && "AIインタビュー",
+]
+  .filter(Boolean)
+  .join("・");
+
+const aiChatHistoryFaq: FaqItem = {
+  question: "AIアシスタントとの対話履歴はサーバー上に残りますか？",
+  answer: (
+    <>
+      AIアシスタントとの対話内容（質問や回答など）をサーバー上に保管しています。これは、以下の目的のために行っています。
+      <ul>
+        <li>・サービス品質の向上（回答内容の改善・バグ修正など）</li>
+        <li>・不正利用やシステム障害の検知・防止</li>
+      </ul>
+      また、将来的には、対話履歴をもとに以下のような機能を提供する可能性があります。
+      <ul>
+        <li>・利用者ごとの対話継続性の確保（過去の質問内容を踏まえた応答）</li>
+        <li>・パーソナライズされた体験（おすすめ議案の提示など）</li>
+      </ul>
+      保存されたデータは、厳重なセキュリティのもと管理され、第三者に提供されることはありません。
+    </>
+  ),
+};
+
 const faqs: FaqItem[] = [
   {
     question: `${siteConfig.siteName}とは何ですか？`,
@@ -37,16 +64,16 @@ const faqs: FaqItem[] = [
         いいえ、{siteConfig.siteName}
         はチームみらいの公式サービスではありません。「チームみらい」が開発・公開した「みらい議会」をベースに、有志が独自に運営している非公式サービスです。
         <br />
-        ご意見・不具合等は、チームみらい公式ではなく、開発者（
+        ご意見・不具合等は、チームみらい公式ではなく、
         <a
           href={siteConfig.operator.contactUrl}
           target="_blank"
           rel="noreferrer"
           className="underline underline-offset-2"
         >
-          {siteConfig.operator.name}
+          運営者
         </a>
-        ）にご連絡ください。
+        にご連絡ください。
       </>
     ),
   },
@@ -79,7 +106,9 @@ const faqs: FaqItem[] = [
         <Link href={routes.privacy()} className="underline underline-offset-2">
           プライバシーポリシー
         </Link>
-        をご確認ください。AIチャット・インタビュー機能への入力内容には個人情報を含めないようお願いします。
+        をご確認ください。
+        {aiInputFeatureLabel &&
+          `${aiInputFeatureLabel}への入力内容には個人情報を含めないようお願いします。`}
       </>
     ),
   },
@@ -87,44 +116,25 @@ const faqs: FaqItem[] = [
     question: "不具合や意見はどこに連絡すればいいですか？",
     answer: (
       <>
-        開発者（
         <a
           href={siteConfig.operator.contactUrl}
           target="_blank"
           rel="noreferrer"
           className="underline underline-offset-2"
         >
-          {siteConfig.operator.name}
+          運営者
         </a>
-        ）までご連絡ください。なお、チームみらいの公式窓口への連絡はご遠慮ください。
+        までご連絡ください。なお、チームみらいの公式窓口への連絡はご遠慮ください。
       </>
     ),
   },
-  {
-    question: "AIアシスタントとの対話履歴はサーバー上に残りますか？",
-    answer: (
-      <>
-        AIアシスタントとの対話内容（質問や回答など）をサーバー上に保管しています。これは、以下の目的のために行っています。
-        <ul>
-          <li>・サービス品質の向上（回答内容の改善・バグ修正など）</li>
-          <li>・不正利用やシステム障害の検知・防止</li>
-        </ul>
-        また、将来的には、対話履歴をもとに以下のような機能を提供する可能性があります。
-        <ul>
-          <li>
-            ・利用者ごとの対話継続性の確保（過去の質問内容を踏まえた応答）
-          </li>
-          <li>・パーソナライズされた体験（おすすめ議案の提示など）</li>
-        </ul>
-        保存されたデータは、厳重なセキュリティのもと管理され、第三者に提供されることはありません。
-      </>
-    ),
-  },
+  // AIチャットを使わないときは、対話履歴の説明を出さない
+  ...(siteConfig.features.aiChat ? [aiChatHistoryFaq] : []),
   {
     question: "「注目の議案」はどのような基準で選ばれているのでしょうか？",
     answer: (
       <>
-        議案の内容や報道の状況などを見ながら、注目度の高い議案を開発者で選定しています。
+        議案の内容や報道の状況などを見ながら、注目度の高い議案を運営者が選定しています。
       </>
     ),
   },

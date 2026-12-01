@@ -81,7 +81,7 @@ export function About() {
                       height: 17,
                     }}
                   >
-                    本家「みらい議会」（国会版）を見に行く
+                    本家「みらい議会」（国会版）
                   </LinkButton>
                 </div>
               </div>
@@ -90,18 +90,16 @@ export function About() {
                 <p>
                   このサイトは「チームみらい」の公式ではない、非公式のサイトです。
                   <br />
-                  ご意見や不具合等がございましたら党公式への連絡ではなく、
-                  <br />
-                  開発者の
+                  ご意見や不具合などは、党公式ではなく
                   <a
                     href={siteConfig.operator.contactUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="underline underline-offset-2 hover:opacity-70 transition-opacity"
                   >
-                    {siteConfig.operator.name}
+                    運営者
                   </a>
-                  にご連絡お願いします。
+                  にご連絡ください。
                 </p>
               </div>
 

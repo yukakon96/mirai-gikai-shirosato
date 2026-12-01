@@ -102,7 +102,7 @@ export function ExpertRegistrationModal({
           </DialogHeader>
           <p className="text-sm font-medium text-gray-800">
             政策検討のために、有識者として
-            {siteConfig.managingParty || siteConfig.operator.name}
+            {siteConfig.managingParty || "運営者"}
             から連絡をする可能性があります。登録情報は公開されません。
           </p>
           <div className="mt-6">
@@ -126,7 +126,7 @@ export function ExpertRegistrationModal({
 
         <p className="text-sm text-gray-800 mt-2 font-medium">
           政策検討のために、有識者として
-          {siteConfig.managingParty || siteConfig.operator.name}
+          {siteConfig.managingParty || "運営者"}
           から連絡をする可能性があります。登録情報は公開されません。
         </p>
 
