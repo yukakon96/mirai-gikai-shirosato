@@ -28,7 +28,7 @@ const INTERVIEW_PATH_PATTERNS: readonly RegExp[] = [
 /** AIチャットの API */
 const CHAT_PATH_PATTERNS: readonly RegExp[] = [/^\/api\/chat(?:\/|$)/];
 
-/** %69nterview のように一部をエンコードした URL も、元の文字に戻してから判定する */
+/** %69nterview のように一部をエンコードした URL も、元の文字に戻したものを判定に使う */
 function decodePathname(pathname: string): string {
   try {
     return decodeURIComponent(pathname);
@@ -37,20 +37,25 @@ function decodePathname(pathname: string): string {
   }
 }
 
+function matchesAny(pathname: string, patterns: readonly RegExp[]): boolean {
+  return patterns.some((pattern) => pattern.test(pathname));
+}
+
 export function isDisabledAiFeaturePath(
   rawPathname: string,
   flags: AiFeatureFlags
 ): boolean {
-  const pathname = decodePathname(rawPathname);
+  // 元の文字列と、戻したものの両方で判定する（%2F を戻すと区切りが増えて合わなくなることがあるため）
+  const candidates = [rawPathname, decodePathname(rawPathname)];
   if (
     !flags.aiInterview &&
-    INTERVIEW_PATH_PATTERNS.some((pattern) => pattern.test(pathname))
+    candidates.some((p) => matchesAny(p, INTERVIEW_PATH_PATTERNS))
   ) {
     return true;
   }
   if (
     !flags.aiChat &&
-    CHAT_PATH_PATTERNS.some((pattern) => pattern.test(pathname))
+    candidates.some((p) => matchesAny(p, CHAT_PATH_PATTERNS))
   ) {
     return true;
   }

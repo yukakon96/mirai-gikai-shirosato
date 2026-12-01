@@ -77,6 +77,12 @@ describe("一部をエンコードした URL", () => {
     expect(isDisabledAiFeaturePath(pathname, allOff)).toBe(true);
   });
 
+  it("%2F を含む URL も閉じる", () => {
+    expect(isDisabledAiFeaturePath("/bills/a%2Fb/interview", allOff)).toBe(
+      true
+    );
+  });
+
   it("壊れたエンコードでも例外にしない", () => {
     expect(isDisabledAiFeaturePath("/bills/%E0%A4%A", allOff)).toBe(false);
   });
