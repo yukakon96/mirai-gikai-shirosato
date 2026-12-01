@@ -31,7 +31,7 @@ export function BillShareButtonsClient({
   const reportUrl = siteConfig.externalLinks.report;
 
   const handleReport = () => {
-    window.open(reportUrl, "_blank");
+    window.open(reportUrl, "_blank", "noopener,noreferrer");
   };
 
   return (
