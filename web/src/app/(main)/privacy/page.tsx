@@ -21,6 +21,12 @@ export const metadata: Metadata = {
  */
 const interviewFeatureName = `${siteConfig.siteName}AIインタビュー機能`;
 
+/** 問い合わせ先がGoogleフォームか（フォームの扱いの段落を出すかどうか）。短縮URL（forms.gle）も含める */
+const isGoogleFormContact = [
+  "https://docs.google.com/forms/",
+  "https://forms.gle/",
+].some((prefix) => siteConfig.operator.contactUrl.startsWith(prefix));
+
 export default function PrivacyPage() {
   return (
     <LegalPageLayout
@@ -30,7 +36,7 @@ export default function PrivacyPage() {
     >
       <Container className="space-y-8">
         <p className="text-sm text-mirai-text-muted">
-          最終更新日：2026年11月30日
+          最終更新日：2026年12月1日
         </p>
 
         <LegalParagraph>
@@ -71,6 +77,13 @@ export default function PrivacyPage() {
               "「3. 第三者への情報提供について」に定める場合における第三者への開示・提供",
             ]}
           />
+          {/* 問い合わせ先がGoogleフォームのときだけ出す（別のサービスに替えたら、この段落も直す） */}
+          {isGoogleFormContact && (
+            <LegalParagraph>
+              お問い合わせフォーム（Googleフォームを使用しています。回答はGoogleのサービス上に保存されます）でいただいた内容とメールアドレスは、お問い合わせへの対応、掲載内容の訂正、本サービスの改善のためにだけ使います（「3.
+              第三者への情報提供について」に定める場合を除きます）。
+            </LegalParagraph>
+          )}
           <LegalParagraph>
             なお、{interviewFeatureName}
             を通じて運営者が取得した回答内容については、運営者は、以下の通り取り扱います。
@@ -154,7 +167,7 @@ export default function PrivacyPage() {
               href={siteConfig.operator.contactUrl}
               target="_blank"
               rel="noreferrer"
-              className="underline underline-offset-2"
+              className="underline underline-offset-2 break-all"
             >
               {siteConfig.operator.contactUrl}
             </a>
