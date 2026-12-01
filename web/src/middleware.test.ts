@@ -1,8 +1,11 @@
+import { NextRequest } from "next/server";
 import { describe, expect, it } from "vitest";
+import { siteConfig } from "./config/site.config";
 import {
   createFeatureDisabledResponse,
   isHtmlAcceptHeader,
   isValidDifficultyLevel,
+  middleware,
 } from "./middleware";
 
 describe("isValidDifficultyLevel", () => {
@@ -59,4 +62,21 @@ describe("createFeatureDisabledResponse", () => {
     expect(response.status).toBe(404);
     expect(response.headers.get("location")).toBeNull();
   });
+});
+
+describe("middleware の入口", () => {
+  // 城里町版は AIインタビューを使わない設定。設定を有効にしたときはこのテストを飛ばす
+  it.skipIf(siteConfig.features.aiInterview)(
+    "使わない設定の AIインタビューの画面と API に 404 を返す",
+    async () => {
+      for (const url of [
+        "http://localhost/bills/abc/interview",
+        "http://localhost/report/r1",
+        "http://localhost/api/interview/chat",
+      ]) {
+        const response = await middleware(new NextRequest(url));
+        expect(response.status).toBe(404);
+      }
+    }
+  );
 });

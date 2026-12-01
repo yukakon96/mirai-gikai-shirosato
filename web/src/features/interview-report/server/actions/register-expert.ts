@@ -1,8 +1,8 @@
 "use server";
 
 import { siteConfig } from "@/config/site.config";
-import { AI_FEATURE_DISABLED_MESSAGE } from "@/lib/disabled-ai-feature-paths";
 import { getAuthenticatedUser } from "@/features/interview-session/server/utils/verify-session-ownership";
+import { AI_FEATURE_DISABLED_MESSAGE } from "@/lib/disabled-ai-feature-paths";
 import { expertRegistrationSchema } from "../../shared/utils/expert-registration-validation";
 import {
   createExpertRegistration,
