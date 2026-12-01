@@ -1,5 +1,6 @@
 import "server-only";
 
+import { siteConfig } from "@/config/site.config";
 import { getChatSupabaseUser } from "@/features/chat/server/utils/supabase-server";
 import { findSessionOwnerById } from "../repositories/interview-session-repository";
 import { resolveOwnership } from "../../shared/utils/resolve-ownership";
@@ -24,6 +25,16 @@ export type LoaderDeps = {
  * 認証済みユーザーを取得する共通ユーティリティ
  */
 export async function getAuthenticatedUser(deps?: LoaderDeps) {
+  // AIインタビューを使わない設定のときは、インタビュー系の書き込み・読み出し
+  // （回答の完了・評価・公開設定・有識者登録・リアクションなど）をすべて認証なしとして扱う。
+  // URL は middleware で閉じているが、開いているページに載った Server Action はここで止める。
+  if (!siteConfig.features.aiInterview) {
+    return {
+      authenticated: false as const,
+      error: "この機能は提供していません",
+    };
+  }
+
   const getUser = deps?.getUser ?? getChatSupabaseUser;
   const {
     data: { user },

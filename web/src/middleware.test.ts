@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { isHtmlAcceptHeader, isValidDifficultyLevel } from "./middleware";
+import {
+  createFeatureDisabledResponse,
+  isHtmlAcceptHeader,
+  isValidDifficultyLevel,
+} from "./middleware";
 
 describe("isValidDifficultyLevel", () => {
   it("should return true for 'normal'", () => {
@@ -46,5 +50,13 @@ describe("isHtmlAcceptHeader", () => {
 
   it("should return false for empty string", () => {
     expect(isHtmlAcceptHeader("")).toBe(false);
+  });
+});
+
+describe("createFeatureDisabledResponse", () => {
+  it("404 を返す（トップへの redirect にしない）", () => {
+    const response = createFeatureDisabledResponse();
+    expect(response.status).toBe(404);
+    expect(response.headers.get("location")).toBeNull();
   });
 });

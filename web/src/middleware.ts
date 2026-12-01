@@ -26,10 +26,7 @@ export async function middleware(request: NextRequest) {
 
   // 使わない設定のAI機能（AIチャット・AIインタビュー）の画面とAPIは、URLを直接開いても404にする
   if (isDisabledAiFeaturePath(request.nextUrl.pathname, siteConfig.features)) {
-    if (request.nextUrl.pathname.startsWith("/api/")) {
-      return new NextResponse(null, { status: 404 });
-    }
-    return NextResponse.rewrite(new URL("/not-found", request.url));
+    return createFeatureDisabledResponse();
   }
 
   // Supabaseセッションをリフレッシュ（トークン期限切れ時に自動更新）
@@ -59,6 +56,17 @@ export async function middleware(request: NextRequest) {
   }
 
   return createUnauthorizedResponse();
+}
+
+/**
+ * 使わない設定の機能の URL に返すレスポンス（画面・API とも 404）。
+ * アプリの not-found.tsx はトップへ redirect する作りのため、rewrite ではなくここで 404 を返す。
+ */
+export function createFeatureDisabledResponse(): NextResponse {
+  return new NextResponse("ページが見つかりません", {
+    status: 404,
+    headers: { "content-type": "text/plain; charset=utf-8" },
+  });
 }
 
 /**

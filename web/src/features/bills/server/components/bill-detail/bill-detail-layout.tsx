@@ -58,15 +58,16 @@ export async function BillDetailLayout({
           <BillContent bill={bill} />
         </BillDetailClient>
 
-        {publicReportsResult.totalCount > 0 && (
-          <div className="my-8">
-            <BillInterviewOpinionsSection
-              billId={bill.id}
-              reports={publicReportsResult.reports}
-              totalCount={publicReportsResult.totalCount}
-            />
-          </div>
-        )}
+        {siteConfig.features.aiInterview &&
+          publicReportsResult.totalCount > 0 && (
+            <div className="my-8">
+              <BillInterviewOpinionsSection
+                billId={bill.id}
+                reports={publicReportsResult.reports}
+                totalCount={publicReportsResult.totalCount}
+              />
+            </div>
+          )}
         {siteConfig.features.aiInterview && interviewConfig != null && (
           <div className="my-8">
             <InterviewLandingSection billId={bill.id} />
@@ -122,15 +123,16 @@ export async function BillDetailLayout({
       </BillDetailClient>
 
       <Container>
-        {publicReportsResult.totalCount > 0 && (
-          <div className="my-8">
-            <BillInterviewOpinionsSection
-              billId={bill.id}
-              reports={publicReportsResult.reports}
-              totalCount={publicReportsResult.totalCount}
-            />
-          </div>
-        )}
+        {siteConfig.features.aiInterview &&
+          publicReportsResult.totalCount > 0 && (
+            <div className="my-8">
+              <BillInterviewOpinionsSection
+                billId={bill.id}
+                reports={publicReportsResult.reports}
+                totalCount={publicReportsResult.totalCount}
+              />
+            </div>
+          )}
         {siteConfig.features.aiInterview && interviewConfig != null && (
           <div className="my-8">
             <InterviewLandingSection billId={bill.id} />
