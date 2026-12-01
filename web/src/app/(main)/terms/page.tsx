@@ -14,6 +14,10 @@ export const metadata: Metadata = {
   description: `${siteConfig.siteName}の利用規約`,
 };
 
+/** 対話の機能（AIチャット・AIインタビュー）を使うか。第1条のAIへの入力・AIの悪用の項目を出すかどうか */
+const hasConversationFeature =
+  siteConfig.features.aiChat || siteConfig.features.aiInterview;
+
 export default function TermsPage() {
   return (
     <LegalPageLayout
@@ -41,7 +45,9 @@ export default function TermsPage() {
           <div className="space-y-3">
             <LegalSubSectionTitle>不適切な投稿・入力行為</LegalSubSectionTitle>
             <LegalParagraph>
-              以下の内容を含む投稿、AIへの入力、または対話を行うことを禁止します。
+              {hasConversationFeature
+                ? "以下の内容を含む投稿、AIへの入力、または対話を行うことを禁止します。"
+                : "以下の内容を含む投稿を行うことを禁止します。"}
             </LegalParagraph>
             <LegalList
               items={[
@@ -70,8 +76,12 @@ export default function TermsPage() {
                 "本サービスの情報を改ざん・加工し、誤解を招く形で利用する行為。",
                 "サーバへの過剰な負荷、システムへの妨害・侵入・解析（リバースエンジニアリング等）行為。",
                 "自動化ツール、ボット等による不正操作。",
-                "AIモデルの悪用：システムプロンプト等の内部設定の推測、プロンプトインジェクション等による意図的な誤動作の誘発。",
-                `目的外利用：「${siteConfig.siteName}」の趣旨（議案等の関連テーマ）を著しく逸脱した応答を生成させる行為。`,
+                ...(hasConversationFeature
+                  ? [
+                      "AIモデルの悪用：システムプロンプト等の内部設定の推測、プロンプトインジェクション等による意図的な誤動作の誘発。",
+                      `目的外利用：「${siteConfig.siteName}」の趣旨（議案等の関連テーマ）を著しく逸脱した応答を生成させる行為。`,
+                    ]
+                  : []),
                 "なりすまし：他の人物や組織になりすまして本サービスを利用する行為。",
               ]}
             />
@@ -96,51 +106,53 @@ export default function TermsPage() {
           <LegalSectionTitle>
             第3条（AIインタビューの回答およびログの取り扱い）
           </LegalSectionTitle>
-          {/* 条番号を保つため条は残し、AIインタビューを使わない間はその旨を示す */}
+          {/* 条番号を保つため条は残し、AIインタビューを使わない間は案内だけを出す */}
           {!siteConfig.features.aiInterview && (
             <LegalParagraph>
               現在、本サービスではAIインタビュー機能を提供していません。本条は、同機能を提供する場合に適用されます。
             </LegalParagraph>
           )}
-          <LegalList
-            items={[
-              {
-                id: "publish-consent",
-                content: (
-                  <>
-                    <span className="font-semibold text-slate-800">
-                      公開と同意：
-                    </span>
-                    AIインタビューを通じて取得した回答ログおよびサマリーは、ユーザー本人が公開に同意した場合、本サービス上で公開されることがあります。
-                  </>
-                ),
-              },
-              {
-                id: "internal-analysis",
-                content: (
-                  <>
-                    <span className="font-semibold text-slate-800">
-                      内部分析利用：
-                    </span>
-                    {siteConfig.managingParty
-                      ? "本人が公開に同意しなかったデータについても、運営者の組織内でサービス向上や政策検討の目的で共有・活用されるものとし、ユーザーはこれに同意するものとします。"
-                      : "本人が公開に同意しなかったデータについても、運営者においてサービス向上の目的で活用されるものとし、ユーザーはこれに同意するものとします。"}
-                  </>
-                ),
-              },
-              {
-                id: "rights-attribution",
-                content: (
-                  <>
-                    <span className="font-semibold text-slate-800">
-                      権利の帰属：
-                    </span>
-                    本サービスを通じて生成された応答や対話ログに関する権利（著作権法第27条および第28条の権利を含みます。）は、運営者に帰属するか、または無償で利用（複製、加工、公表等）することを許諾したものとみなします。なお、公表については、運営者は、第1項のとおりユーザー本人が公表に同意した場合のみ実施するものとします。
-                  </>
-                ),
-              },
-            ]}
-          />
+          {siteConfig.features.aiInterview && (
+            <LegalList
+              items={[
+                {
+                  id: "publish-consent",
+                  content: (
+                    <>
+                      <span className="font-semibold text-slate-800">
+                        公開と同意：
+                      </span>
+                      AIインタビューを通じて取得した回答ログおよびサマリーは、ユーザー本人が公開に同意した場合、本サービス上で公開されることがあります。
+                    </>
+                  ),
+                },
+                {
+                  id: "internal-analysis",
+                  content: (
+                    <>
+                      <span className="font-semibold text-slate-800">
+                        内部分析利用：
+                      </span>
+                      {siteConfig.managingParty
+                        ? "本人が公開に同意しなかったデータについても、運営者の組織内でサービス向上や政策検討の目的で共有・活用されるものとし、ユーザーはこれに同意するものとします。"
+                        : "本人が公開に同意しなかったデータについても、運営者においてサービス向上の目的で活用されるものとし、ユーザーはこれに同意するものとします。"}
+                    </>
+                  ),
+                },
+                {
+                  id: "rights-attribution",
+                  content: (
+                    <>
+                      <span className="font-semibold text-slate-800">
+                        権利の帰属：
+                      </span>
+                      本サービスを通じて生成された応答や対話ログに関する権利（著作権法第27条および第28条の権利を含みます。）は、運営者に帰属するか、または無償で利用（複製、加工、公表等）することを許諾したものとみなします。なお、公表については、運営者は、第1項のとおりユーザー本人が公表に同意した場合のみ実施するものとします。
+                    </>
+                  ),
+                },
+              ]}
+            />
+          )}
         </section>
 
         <section className="space-y-4">
