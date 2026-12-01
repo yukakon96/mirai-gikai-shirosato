@@ -21,6 +21,9 @@ export const metadata: Metadata = {
  */
 const interviewFeatureName = `${siteConfig.siteName}AIインタビュー機能`;
 
+/** AIインタビューを使うときだけ、その取り扱いの記述（第1・2・3・8節）を出す */
+const showInterview = siteConfig.features.aiInterview;
+
 /** 問い合わせ先がGoogleフォームか（フォームの扱いの段落を出すかどうか）。短縮URL（forms.gle）も含める */
 const isGoogleFormContact = [
   "https://docs.google.com/forms/",
@@ -54,7 +57,11 @@ export default function PrivacyPage() {
             items={[
               "氏名、年齢、性別、住所、電話番号、職業、メールアドレス",
               "個人ごとに割り当てられたIDやパスワード、その他識別可能な記号",
-              `運営者の提供するサービスである${siteConfig.siteName}におけるAIインタビュー機能（以下「${interviewFeatureName}」といいます。）を通じて取得される対話ログ、音声データ、および行動履歴`,
+              ...(showInterview
+                ? [
+                    `運営者の提供するサービスである${siteConfig.siteName}におけるAIインタビュー機能（以下「${interviewFeatureName}」といいます。）を通じて取得される対話ログ、音声データ、および行動履歴`,
+                  ]
+                : []),
               "他の情報と容易に照合することができ、それにより特定の個人を識別できることとなるもの",
             ]}
           />
@@ -84,16 +91,20 @@ export default function PrivacyPage() {
               第三者への情報提供について」に定める場合を除きます）。
             </LegalParagraph>
           )}
-          <LegalParagraph>
-            なお、{interviewFeatureName}
-            を通じて運営者が取得した回答内容については、運営者は、以下の通り取り扱います。
-          </LegalParagraph>
-          <LegalList
-            items={[
-              "ユーザーが回答した内容は、本人が明示的に拒否した場合を除き、当ウェブサイトや報告書等で公開される可能性があります。",
-              "統計的利用：取得したデータは、個人を特定できない統計情報に加工した上で、第三者へ公表する場合があります。",
-            ]}
-          />
+          {showInterview && (
+            <>
+              <LegalParagraph>
+                なお、{interviewFeatureName}
+                を通じて運営者が取得した回答内容については、運営者は、以下の通り取り扱います。
+              </LegalParagraph>
+              <LegalList
+                items={[
+                  "ユーザーが回答した内容は、本人が明示的に拒否した場合を除き、当ウェブサイトや報告書等で公開される可能性があります。",
+                  "統計的利用：取得したデータは、個人を特定できない統計情報に加工した上で、第三者へ公表する場合があります。",
+                ]}
+              />
+            </>
+          )}
         </section>
 
         <section className="space-y-4">
@@ -103,7 +114,11 @@ export default function PrivacyPage() {
           </LegalParagraph>
           <LegalList
             items={[
-              `「2. 個人情報の収集方法と使用範囲」に定める${interviewFeatureName}を通じて運営者が取得した回答内容の公開`,
+              ...(showInterview
+                ? [
+                    `「2. 個人情報の収集方法と使用範囲」に定める${interviewFeatureName}を通じて運営者が取得した回答内容の公開`,
+                  ]
+                : []),
               "利用者本人の同意がある場合",
               "統計的なデータなど、個人を特定できない状態で提供する場合",
               "法令に基づく開示請求（裁判所・警察等）があった場合",
@@ -152,8 +167,10 @@ export default function PrivacyPage() {
         <section className="space-y-4">
           <LegalSectionTitle>8. お問い合わせ窓口</LegalSectionTitle>
           <LegalParagraph>
-            個人情報の確認・修正・削除、または{interviewFeatureName}
-            の回答公開に関する取り消し等のご相談は、下記までご連絡ください。
+            個人情報の確認・修正・削除
+            {showInterview &&
+              `、または${interviewFeatureName}の回答公開に関する取り消し等`}
+            のご相談は、下記までご連絡ください。
           </LegalParagraph>
           <LegalParagraph>お問い合わせ窓口</LegalParagraph>
           <LegalParagraph>
