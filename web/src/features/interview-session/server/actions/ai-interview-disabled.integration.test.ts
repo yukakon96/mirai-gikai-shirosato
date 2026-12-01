@@ -1,3 +1,10 @@
+import {
+  adminClient,
+  cleanupTestBill,
+  cleanupTestUser,
+  createTestInterviewData,
+  createTestUser,
+} from "@test-utils/utils";
 import { describe, expect, it } from "vitest";
 import { siteConfig } from "@/config/site.config";
 import { fetchMorePublicReports } from "@/features/interview-report/server/actions/fetch-more-public-reports";
@@ -44,13 +51,29 @@ describe.skipIf(siteConfig.features.aiInterview)(
       expect(result.error).toBe(AI_FEATURE_DISABLED_MESSAGE);
     });
 
-    it("fetchMorePublicReports は何も返さない", async () => {
-      const result = await fetchMorePublicReports(sessionId, 0);
-      expect(result).toEqual({
-        reports: [],
-        reactionsRecord: {},
-        hasMore: false,
-      });
+    it("fetchMorePublicReports は、公開レポートがある議案でも何も返さない", async () => {
+      // 公開レポートを1件持つ議案を作る（止め方を外すと、このレポートが返ってきて落ちる）
+      const user = await createTestUser();
+      const { bill, session } = await createTestInterviewData(user.id);
+      try {
+        const { error } = await adminClient.from("interview_report").insert({
+          interview_session_id: session.id,
+          is_public_by_admin: true,
+          is_public_by_user: true,
+        });
+        if (error)
+          throw new Error(`interview_report 作成失敗: ${error.message}`);
+
+        const result = await fetchMorePublicReports(bill.id, 0);
+        expect(result).toEqual({
+          reports: [],
+          reactionsRecord: {},
+          hasMore: false,
+        });
+      } finally {
+        await cleanupTestBill(bill.id);
+        await cleanupTestUser(user.id);
+      }
     });
 
     it("createInterviewSession は受け付けない", async () => {
