@@ -75,8 +75,9 @@ export const siteConfig = {
    */
   sourceCodeUrl: "https://github.com/yukakon96/mirai-gikai-shirosato" as string,
   externalLinks: {
-    /** ★ 誤り報告フォーム（本家のフォームを流用せず、自前のものを用意すること） */
-    report: "",
+    /** ★ 誤り報告フォーム（本家のフォームを流用せず、自前のものを用意すること）。城里町版は問い合わせと同じフォーム（ご用件で「解説の誤りの報告」を選ぶ） */
+    report:
+      "https://docs.google.com/forms/d/1pBwyUV8bhThlCf9WuotW4tlF3Z8zI2iN__fjDli8YJ0/viewform",
     /** サービス説明記事（note 等）。空文字列なら関連リンクを表示しない */
     aboutNote: "",
     /**
@@ -110,7 +111,8 @@ export const siteConfig = {
     /** 運営者名（個人名・団体名）。プライバシーポリシー・利用規約などの法的な表記で使う */
     name: "近藤友香" as string,
     /** 問い合わせ先 URL（SNS アカウント・フォーム等） */
-    contactUrl: "https://example.com/contact" as string,
+    contactUrl:
+      "https://docs.google.com/forms/d/1pBwyUV8bhThlCf9WuotW4tlF3Z8zI2iN__fjDli8YJ0/viewform" as string,
     /** 利用規約の準拠法・管轄裁判所（第一審の専属的合意管轄） */
     jurisdiction: "水戸地方裁判所" as string,
     /**

@@ -30,7 +30,7 @@ export default function PrivacyPage() {
     >
       <Container className="space-y-8">
         <p className="text-sm text-mirai-text-muted">
-          最終更新日：2026年11月30日
+          最終更新日：2026年12月1日
         </p>
 
         <LegalParagraph>
@@ -71,6 +71,9 @@ export default function PrivacyPage() {
               "「3. 第三者への情報提供について」に定める場合における第三者への開示・提供",
             ]}
           />
+          <LegalParagraph>
+            お問い合わせフォーム（Googleフォームを使用しています）でいただいた内容とメールアドレスは、お問い合わせへの対応、掲載内容の訂正、本サービスの改善のためにだけ使います。
+          </LegalParagraph>
           <LegalParagraph>
             なお、{interviewFeatureName}
             を通じて運営者が取得した回答内容については、運営者は、以下の通り取り扱います。
