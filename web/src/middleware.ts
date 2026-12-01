@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { siteConfig } from "./config/site.config";
 import {
   DIFFICULTY_COOKIE_NAME,
   DIFFICULTY_COOKIE_OPTIONS,
@@ -11,6 +12,7 @@ import {
   isPageSpeedInsights,
   validateBasicAuth,
 } from "./lib/basic-auth";
+import { isDisabledAiFeaturePath } from "./lib/disabled-ai-feature-paths";
 import { updateSupabaseSession } from "./lib/supabase/middleware";
 
 export async function middleware(request: NextRequest) {
@@ -20,6 +22,14 @@ export async function middleware(request: NextRequest) {
       return NextResponse.rewrite(new URL("/not-found", request.url));
     }
     return NextResponse.next();
+  }
+
+  // 使わない設定のAI機能（AIチャット・AIインタビュー）の画面とAPIは、URLを直接開いても404にする
+  if (isDisabledAiFeaturePath(request.nextUrl.pathname, siteConfig.features)) {
+    if (request.nextUrl.pathname.startsWith("/api/")) {
+      return new NextResponse(null, { status: 404 });
+    }
+    return NextResponse.rewrite(new URL("/not-found", request.url));
   }
 
   // Supabaseセッションをリフレッシュ（トークン期限切れ時に自動更新）
