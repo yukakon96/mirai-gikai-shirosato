@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { siteConfig } from "./config/site.config";
 import {
   DIFFICULTY_COOKIE_NAME,
   DIFFICULTY_COOKIE_OPTIONS,
@@ -11,6 +12,7 @@ import {
   isPageSpeedInsights,
   validateBasicAuth,
 } from "./lib/basic-auth";
+import { isDisabledAiFeaturePath } from "./lib/disabled-ai-feature-paths";
 import { updateSupabaseSession } from "./lib/supabase/middleware";
 
 export async function middleware(request: NextRequest) {
@@ -20,6 +22,11 @@ export async function middleware(request: NextRequest) {
       return NextResponse.rewrite(new URL("/not-found", request.url));
     }
     return NextResponse.next();
+  }
+
+  // 使わない設定のAI機能（AIチャット・AIインタビュー）の画面とAPIは、URLを直接開いても404にする
+  if (isDisabledAiFeaturePath(request.nextUrl.pathname, siteConfig.features)) {
+    return createFeatureDisabledResponse();
   }
 
   // Supabaseセッションをリフレッシュ（トークン期限切れ時に自動更新）
@@ -49,6 +56,17 @@ export async function middleware(request: NextRequest) {
   }
 
   return createUnauthorizedResponse();
+}
+
+/**
+ * 使わない設定の機能の URL に返すレスポンス（画面・API とも 404）。
+ * アプリの not-found.tsx はトップへ redirect する作りのため、rewrite ではなくここで 404 を返す。
+ */
+export function createFeatureDisabledResponse(): NextResponse {
+  return new NextResponse("ページが見つかりません", {
+    status: 404,
+    headers: { "content-type": "text/plain; charset=utf-8" },
+  });
 }
 
 /**
@@ -96,5 +114,17 @@ export const config = {
      * 静的アセットを除外し、ページリクエストのみでミドルウェアを実行する
      */
     "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
+    /*
+     * AI機能（AIチャット・AIインタビュー）のルートは、末尾が画像の拡張子でも
+     * 必ず middleware を通す（使わない設定のときに 404 にするため。
+     * 上の除外だけだと /report/r1.png のような URL が素通りする）
+     */
+    "/bills/:id/interview/:path*",
+    "/bills/:id/opinions/:path*",
+    "/preview/bills/:id/interview/:path*",
+    "/report/:path*",
+    "/api/interview/:path*",
+    "/api/og/report/:path*",
+    "/api/chat/:path*",
   ],
 };

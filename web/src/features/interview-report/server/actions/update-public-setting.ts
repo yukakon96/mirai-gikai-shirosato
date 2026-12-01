@@ -1,6 +1,8 @@
 "use server";
 
+import { siteConfig } from "@/config/site.config";
 import { verifySessionOwnership } from "@/features/interview-session/server/utils/verify-session-ownership";
+import { AI_FEATURE_DISABLED_MESSAGE } from "@/lib/disabled-ai-feature-paths";
 import {
   findReportBySessionId,
   updateReportPublicSetting,
@@ -18,6 +20,11 @@ export async function updatePublicSetting(
   sessionId: string,
   isPublic: boolean
 ): Promise<UpdatePublicSettingResult> {
+  // AIインタビューを使わない設定のときは受け付けない（URL を閉じても Server Action は呼べるため）
+  if (!siteConfig.features.aiInterview) {
+    return { success: false, error: AI_FEATURE_DISABLED_MESSAGE };
+  }
+
   const ownershipResult = await verifySessionOwnership(sessionId);
 
   if (!ownershipResult.authorized) {

@@ -1,5 +1,7 @@
 "use server";
 
+import { siteConfig } from "@/config/site.config";
+import { AI_FEATURE_DISABLED_MESSAGE } from "@/lib/disabled-ai-feature-paths";
 import {
   FEEDBACK_RATING_THRESHOLD,
   FEEDBACK_TAGS,
@@ -23,6 +25,11 @@ export async function submitInterviewFeedback(
   sessionId: string,
   tags: FeedbackTag[]
 ): Promise<SubmitInterviewFeedbackResult> {
+  // AIインタビューを使わない設定のときは受け付けない（URL を閉じても Server Action は呼べるため）
+  if (!siteConfig.features.aiInterview) {
+    return { success: false, error: AI_FEATURE_DISABLED_MESSAGE };
+  }
+
   if (!Array.isArray(tags) || tags.length === 0) {
     return { success: false, error: "少なくとも1つのタグを選択してください" };
   }

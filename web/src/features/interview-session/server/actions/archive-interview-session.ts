@@ -1,5 +1,7 @@
 "use server";
 
+import { siteConfig } from "@/config/site.config";
+import { AI_FEATURE_DISABLED_MESSAGE } from "@/lib/disabled-ai-feature-paths";
 import { updateInterviewSessionArchived } from "../repositories/interview-session-repository";
 import { verifySessionOwnership } from "../utils/verify-session-ownership";
 
@@ -15,6 +17,11 @@ interface ArchiveInterviewSessionResult {
 export async function archiveInterviewSession(
   sessionId: string
 ): Promise<ArchiveInterviewSessionResult> {
+  // AIインタビューを使わない設定のときは受け付けない（URL を閉じても Server Action は呼べるため）
+  if (!siteConfig.features.aiInterview) {
+    return { success: false, error: AI_FEATURE_DISABLED_MESSAGE };
+  }
+
   const ownershipResult = await verifySessionOwnership(sessionId);
 
   if (!ownershipResult.authorized) {
