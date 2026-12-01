@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Container } from "@/components/layouts/container";
 import {
   LegalList,
   LegalPageLayout,
@@ -6,7 +7,6 @@ import {
   LegalSectionTitle,
   LegalSubSectionTitle,
 } from "@/components/layouts/legal-page-layout";
-import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
 
 export const metadata: Metadata = {
@@ -23,7 +23,7 @@ export default function TermsPage() {
     >
       <Container className="space-y-10">
         <LegalParagraph className="text-right">
-          最終更新日：2026年11月30日
+          最終更新日：2026年12月1日
         </LegalParagraph>
 
         <LegalParagraph>
@@ -96,6 +96,12 @@ export default function TermsPage() {
           <LegalSectionTitle>
             第3条（AIインタビューの回答およびログの取り扱い）
           </LegalSectionTitle>
+          {/* 条番号を保つため条は残し、AIインタビューを使わない間はその旨を示す */}
+          {!siteConfig.features.aiInterview && (
+            <LegalParagraph>
+              現在、本サービスではAIインタビュー機能を提供していません。本条は、同機能を提供する場合に適用されます。
+            </LegalParagraph>
+          )}
           <LegalList
             items={[
               {

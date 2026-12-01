@@ -16,13 +16,26 @@ export const metadata: Metadata = {
 
 /**
  * 本文中で繰り返し使う定義語。
- * 第1条で「以下『○○AIインタビュー機能』といいます。」と定義し、以降はこれを参照する。
+ * 第1節で（AIインタビュー有効時のみ）「以下『○○AIインタビュー機能』といいます。」と定義し、以降はこれを参照する。
  * サービス名はfork先ごとに変わるため、文言を直書きしない。
  */
 const interviewFeatureName = `${siteConfig.siteName}AIインタビュー機能`;
 
 /** AIインタビューを使うときだけ、その取り扱いの記述（第1・2・3・8節）を出す */
 const showInterview = siteConfig.features.aiInterview;
+
+/** 対話ログ（AIチャット・AIインタビュー）を扱うか。第6節の「および対話ログ」を出すかどうか */
+const keepsConversationLogs =
+  siteConfig.features.aiChat || siteConfig.features.aiInterview;
+/** 第4節の、AI処理（対話）に伴うデータ保管の一文。対話ログを扱わないときは出さない */
+const aiDataSecurityNote = keepsConversationLogs
+  ? siteConfig.managingParty
+    ? "AI処理に伴うデータ保管についても、最新のセキュリティ対策を講じます。"
+    : "AI処理に伴うデータ保管についても、必要なセキュリティ対策を講じます。"
+  : "";
+const storedDataLabel = keepsConversationLogs
+  ? "取得した個人情報および対話ログ"
+  : "取得した個人情報";
 
 /** 問い合わせ先がGoogleフォームか（フォームの扱いの段落を出すかどうか）。短縮URL（forms.gle）も含める */
 const isGoogleFormContact = [
@@ -131,8 +144,8 @@ export default function PrivacyPage() {
           <LegalSectionTitle>4. 安全管理措置</LegalSectionTitle>
           <LegalParagraph>
             {siteConfig.managingParty
-              ? "個人情報の適切な管理を行うために、責任者を定め、厳正な管理体制を構築しています。AI処理に伴うデータ保管についても、最新のセキュリティ対策を講じます。"
-              : "個人情報は運営者が責任をもって適切に管理します。AI処理に伴うデータ保管についても、必要なセキュリティ対策を講じます。"}
+              ? `個人情報の適切な管理を行うために、責任者を定め、厳正な管理体制を構築しています。${aiDataSecurityNote}`
+              : `個人情報は運営者が責任をもって適切に管理します。${aiDataSecurityNote}`}
           </LegalParagraph>
         </section>
 
@@ -152,8 +165,8 @@ export default function PrivacyPage() {
           {/* 政治資金規正法は政党に適用される法令のため、政党運営時のみ言及する */}
           <LegalParagraph>
             {siteConfig.managingParty
-              ? "取得した個人情報および対話ログは、法令（政治資金規正法等）に基づき必要な期間（原則7年間）保管した後、適切な方法で廃棄・削除します。"
-              : "取得した個人情報および対話ログは、利用目的の達成に必要な期間および法令で保管が求められる期間に限り保管し、その後は適切な方法で廃棄・削除します。"}
+              ? `${storedDataLabel}は、法令（政治資金規正法等）に基づき必要な期間（原則7年間）保管した後、適切な方法で廃棄・削除します。`
+              : `${storedDataLabel}は、利用目的の達成に必要な期間および法令で保管が求められる期間に限り保管し、その後は適切な方法で廃棄・削除します。`}
           </LegalParagraph>
         </section>
 
