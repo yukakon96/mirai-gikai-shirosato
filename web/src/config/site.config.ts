@@ -9,6 +9,7 @@
  * @see FORK_GUIDELINES.md 本家リポジトリの fork ガイドライン
  * @see docs/20260304_1000_別地域向けfork手順.md 具体的な手順
  */
+
 /** 問い合わせ（operator.contactUrl）と誤り報告（externalLinks.report）の両方で使う、運営者のGoogleフォームの回答用URL */
 const contactFormUrl =
   "https://docs.google.com/forms/d/1pBwyUV8bhThlCf9WuotW4tlF3Z8zI2iN__fjDli8YJ0/viewform";

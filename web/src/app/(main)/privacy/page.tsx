@@ -21,10 +21,11 @@ export const metadata: Metadata = {
  */
 const interviewFeatureName = `${siteConfig.siteName}AIインタビュー機能`;
 
-/** 問い合わせ先がGoogleフォームか（フォームの扱いの段落を出すかどうか） */
-const isGoogleFormContact = siteConfig.operator.contactUrl.startsWith(
-  "https://docs.google.com/forms/"
-);
+/** 問い合わせ先がGoogleフォームか（フォームの扱いの段落を出すかどうか）。短縮URL（forms.gle）も含める */
+const isGoogleFormContact = [
+  "https://docs.google.com/forms/",
+  "https://forms.gle/",
+].some((prefix) => siteConfig.operator.contactUrl.startsWith(prefix));
 
 export default function PrivacyPage() {
   return (
