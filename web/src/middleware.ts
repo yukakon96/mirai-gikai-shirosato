@@ -114,5 +114,17 @@ export const config = {
      * 静的アセットを除外し、ページリクエストのみでミドルウェアを実行する
      */
     "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
+    /*
+     * AI機能（AIチャット・AIインタビュー）のルートは、末尾が画像の拡張子でも
+     * 必ず middleware を通す（使わない設定のときに 404 にするため。
+     * 上の除外だけだと /report/r1.png のような URL が素通りする）
+     */
+    "/bills/:id/interview/:path*",
+    "/bills/:id/opinions/:path*",
+    "/preview/bills/:id/interview/:path*",
+    "/report/:path*",
+    "/api/interview/:path*",
+    "/api/og/report/:path*",
+    "/api/chat/:path*",
   ],
 };

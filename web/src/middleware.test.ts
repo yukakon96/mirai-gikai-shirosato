@@ -1,7 +1,9 @@
+import { unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
 import { NextRequest } from "next/server";
 import { describe, expect, it } from "vitest";
 import { siteConfig } from "./config/site.config";
 import {
+  config,
   createFeatureDisabledResponse,
   isHtmlAcceptHeader,
   isValidDifficultyLevel,
@@ -90,4 +92,28 @@ describe("middleware の入口", () => {
       expect(response.status).toBe(404);
     }
   );
+});
+
+describe("middleware の matcher", () => {
+  it.each([
+    "/report/r1.png",
+    "/report/r1",
+    "/bills/abc/interview",
+    "/bills/abc/interview/chat.png",
+    "/bills/abc/opinions",
+    "/preview/bills/abc/interview/chat",
+    "/api/interview/chat",
+    "/api/og/report",
+    "/api/chat",
+  ])("AI機能のルート %s は、末尾が画像の拡張子でも middleware を通る", (url) => {
+    expect(unstable_doesMiddlewareMatch({ config, url })).toBe(true);
+  });
+
+  it.each([
+    "/logo.png",
+    "/_next/static/chunk.js",
+    "/favicon.ico",
+  ])("静的なファイル %s は、これまでどおり middleware を通らない", (url) => {
+    expect(unstable_doesMiddlewareMatch({ config, url })).toBe(false);
+  });
 });
