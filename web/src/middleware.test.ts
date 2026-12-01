@@ -59,7 +59,7 @@ describe("isHtmlAcceptHeader", () => {
 });
 
 describe("createFeatureDisabledResponse", () => {
-  it("404 を返す（トップへの redirect にしない）", () => {
+  it("404 の応答を作る（トップへの redirect にしない）", () => {
     const response = createFeatureDisabledResponse();
     expect(response.status).toBe(404);
     expect(response.headers.get("location")).toBeNull();
