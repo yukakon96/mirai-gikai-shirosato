@@ -28,10 +28,14 @@ export async function BillDetailLayout({
     (bill.status === "preparing" ||
       (bill.faction_stances && bill.faction_stances.length > 0));
 
-  const [interviewConfig, publicReportsResult] = await Promise.all([
-    getInterviewConfig(bill.id),
-    getPublicReportsByBillId(bill.id),
-  ]);
+  // AIインタビューを使わない設定のときは、設定とレポートを取りにいかない
+  // （ヘッダーの意見数・インタビューへの案内・意見欄がまとめて出なくなる）
+  const [interviewConfig, publicReportsResult] = siteConfig.features.aiInterview
+    ? await Promise.all([
+        getInterviewConfig(bill.id),
+        getPublicReportsByBillId(bill.id),
+      ])
+    : [null, { reports: [], totalCount: 0 }];
 
   const isArchiveLayout = siteConfig.homeLayout === "archive";
 
