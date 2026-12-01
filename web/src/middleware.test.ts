@@ -79,4 +79,15 @@ describe("middleware の入口", () => {
       }
     }
   );
+
+  // 城里町版は AIチャットも使わない設定。設定を有効にしたときはこのテストを飛ばす
+  it.skipIf(siteConfig.features.aiChat)(
+    "使わない設定の AIチャットの API に 404 を返す",
+    async () => {
+      const response = await middleware(
+        new NextRequest("http://localhost/api/chat", { method: "POST" })
+      );
+      expect(response.status).toBe(404);
+    }
+  );
 });
