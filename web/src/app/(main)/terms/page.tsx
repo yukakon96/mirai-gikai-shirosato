@@ -95,7 +95,9 @@ export default function TermsPage() {
           </LegalParagraph>
           <LegalList
             items={[
-              "当該対話ログ、投稿、または回答内容の削除",
+              hasConversationFeature
+                ? "当該対話ログ、投稿、または回答内容の削除"
+                : "当該投稿の削除",
               "本サービスの利用停止、制限、またはアカウントの凍結",
               "その他、運営者が必要と判断する適切な措置",
             ]}
