@@ -1,5 +1,7 @@
 "use server";
 
+import { siteConfig } from "@/config/site.config";
+import { AI_FEATURE_DISABLED_MESSAGE } from "@/lib/disabled-ai-feature-paths";
 import { updateInterviewSessionRating } from "../repositories/interview-session-repository";
 import { verifySessionOwnership } from "../utils/verify-session-ownership";
 
@@ -15,6 +17,11 @@ export async function submitInterviewRating(
   sessionId: string,
   rating: number
 ): Promise<SubmitInterviewRatingResult> {
+  // AIインタビューを使わない設定のときは受け付けない（URL を閉じても Server Action は呼べるため）
+  if (!siteConfig.features.aiInterview) {
+    return { success: false, error: AI_FEATURE_DISABLED_MESSAGE };
+  }
+
   if (typeof rating !== "number" || rating < 1 || rating > 5) {
     return { success: false, error: "Rating must be between 1 and 5" };
   }

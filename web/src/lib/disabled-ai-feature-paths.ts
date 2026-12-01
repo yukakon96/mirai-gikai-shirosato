@@ -6,9 +6,12 @@
  * middleware でこの判定を使い、該当する URL を 404 にする。
  *
  * URL を閉じても、開いているページから呼べる Server Action は止まらない。
- * インタビュー系の Server Action は、共通の入口
- * （features/interview-session/server/utils/verify-session-ownership.ts の getAuthenticatedUser）で止める。
+ * インタビュー系の Server Action（"use server" のファイル）は、それぞれの入口でも
+ * features.aiInterview を見て止める（中の処理は統合テストで使うので、入口だけで止める）。
  */
+/** 使わない設定の機能の Server Action が返すエラー文 */
+export const AI_FEATURE_DISABLED_MESSAGE = "この機能は提供していません";
+
 export interface AiFeatureFlags {
   aiChat: boolean;
   aiInterview: boolean;

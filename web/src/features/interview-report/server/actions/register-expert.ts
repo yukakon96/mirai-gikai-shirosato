@@ -1,5 +1,7 @@
 "use server";
 
+import { siteConfig } from "@/config/site.config";
+import { AI_FEATURE_DISABLED_MESSAGE } from "@/lib/disabled-ai-feature-paths";
 import { getAuthenticatedUser } from "@/features/interview-session/server/utils/verify-session-ownership";
 import { expertRegistrationSchema } from "../../shared/utils/expert-registration-validation";
 import {
@@ -22,6 +24,11 @@ export async function registerExpert(formData: {
   email: string;
   privacyAgreed: boolean;
 }): Promise<RegisterExpertResult> {
+  // AIインタビューを使わない設定のときは受け付けない（URL を閉じても Server Action は呼べるため）
+  if (!siteConfig.features.aiInterview) {
+    return { success: false, error: AI_FEATURE_DISABLED_MESSAGE };
+  }
+
   const authResult = await getAuthenticatedUser();
 
   if (!authResult.authenticated) {

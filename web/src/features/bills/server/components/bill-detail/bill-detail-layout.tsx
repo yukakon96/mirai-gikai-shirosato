@@ -28,10 +28,14 @@ export async function BillDetailLayout({
     (bill.status === "preparing" ||
       (bill.faction_stances && bill.faction_stances.length > 0));
 
-  const [interviewConfig, publicReportsResult] = await Promise.all([
-    getInterviewConfig(bill.id),
-    getPublicReportsByBillId(bill.id),
-  ]);
+  // AIインタビューを使わない設定のときは、設定とレポートを取りにいかない
+  // （ヘッダーの意見数・インタビューへの案内・意見欄がまとめて出なくなる）
+  const [interviewConfig, publicReportsResult] = siteConfig.features.aiInterview
+    ? await Promise.all([
+        getInterviewConfig(bill.id),
+        getPublicReportsByBillId(bill.id),
+      ])
+    : [null, { reports: [], totalCount: 0 }];
 
   const isArchiveLayout = siteConfig.homeLayout === "archive";
 
@@ -58,16 +62,15 @@ export async function BillDetailLayout({
           <BillContent bill={bill} />
         </BillDetailClient>
 
-        {siteConfig.features.aiInterview &&
-          publicReportsResult.totalCount > 0 && (
-            <div className="my-8">
-              <BillInterviewOpinionsSection
-                billId={bill.id}
-                reports={publicReportsResult.reports}
-                totalCount={publicReportsResult.totalCount}
-              />
-            </div>
-          )}
+        {publicReportsResult.totalCount > 0 && (
+          <div className="my-8">
+            <BillInterviewOpinionsSection
+              billId={bill.id}
+              reports={publicReportsResult.reports}
+              totalCount={publicReportsResult.totalCount}
+            />
+          </div>
+        )}
         {siteConfig.features.aiInterview && interviewConfig != null && (
           <div className="my-8">
             <InterviewLandingSection billId={bill.id} />
@@ -123,16 +126,15 @@ export async function BillDetailLayout({
       </BillDetailClient>
 
       <Container>
-        {siteConfig.features.aiInterview &&
-          publicReportsResult.totalCount > 0 && (
-            <div className="my-8">
-              <BillInterviewOpinionsSection
-                billId={bill.id}
-                reports={publicReportsResult.reports}
-                totalCount={publicReportsResult.totalCount}
-              />
-            </div>
-          )}
+        {publicReportsResult.totalCount > 0 && (
+          <div className="my-8">
+            <BillInterviewOpinionsSection
+              billId={bill.id}
+              reports={publicReportsResult.reports}
+              totalCount={publicReportsResult.totalCount}
+            />
+          </div>
+        )}
         {siteConfig.features.aiInterview && interviewConfig != null && (
           <div className="my-8">
             <InterviewLandingSection billId={bill.id} />

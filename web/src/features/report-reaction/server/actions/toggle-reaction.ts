@@ -1,5 +1,7 @@
 "use server";
 
+import { siteConfig } from "@/config/site.config";
+import { AI_FEATURE_DISABLED_MESSAGE } from "@/lib/disabled-ai-feature-paths";
 import { getAuthenticatedUser } from "@/features/interview-session/server/utils/verify-session-ownership";
 import type { ReactionType } from "../../shared/types";
 import {
@@ -26,6 +28,15 @@ export async function toggleReaction(
   reportId: string,
   reactionType: ReactionType
 ): Promise<ToggleReactionResult> {
+  // AIインタビューを使わない設定のときは受け付けない（URL を閉じても Server Action は呼べるため）
+  if (!siteConfig.features.aiInterview) {
+    return {
+      success: false,
+      error: AI_FEATURE_DISABLED_MESSAGE,
+      newReaction: null,
+    };
+  }
+
   const authResult = await getAuthenticatedUser();
   if (!authResult.authenticated) {
     return {

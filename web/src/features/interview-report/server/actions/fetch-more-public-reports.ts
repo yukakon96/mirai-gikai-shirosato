@@ -1,5 +1,6 @@
 "use server";
 
+import { siteConfig } from "@/config/site.config";
 import { z } from "zod";
 import { getReportReactionsBatch } from "@/features/report-reaction/server/loaders/get-report-reactions";
 import type { PublicInterviewReport } from "../loaders/get-public-reports-by-bill-id";
@@ -32,6 +33,11 @@ export async function fetchMorePublicReports(
   stance: StanceFilter = "all",
   sortOrder: SortOrder = "recommended"
 ): Promise<FetchMoreReportsResult> {
+  // AIインタビューを使わない設定のときは受け付けない（URL を閉じても Server Action は呼べるため）
+  if (!siteConfig.features.aiInterview) {
+    return { reports: [], reactionsRecord: {}, hasMore: false };
+  }
+
   const parsed = inputSchema.safeParse({ billId, offset, stance, sortOrder });
   if (!parsed.success) {
     return { reports: [], reactionsRecord: {}, hasMore: false };
