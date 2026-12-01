@@ -16,10 +16,26 @@ export const metadata: Metadata = {
 
 /**
  * 本文中で繰り返し使う定義語。
- * 第1条で「以下『○○AIインタビュー機能』といいます。」と定義し、以降はこれを参照する。
+ * 第1節で（AIインタビュー有効時のみ）「以下『○○AIインタビュー機能』といいます。」と定義し、以降はこれを参照する。
  * サービス名はfork先ごとに変わるため、文言を直書きしない。
  */
 const interviewFeatureName = `${siteConfig.siteName}AIインタビュー機能`;
+
+/** AIインタビューを使うときだけ、その取り扱いの記述（第1・2・3・8節）を出す */
+const showInterview = siteConfig.features.aiInterview;
+
+/** 対話ログ（AIチャット・AIインタビュー）を扱うか。第6節の「および対話ログ」を出すかどうか */
+const keepsConversationLogs =
+  siteConfig.features.aiChat || siteConfig.features.aiInterview;
+/** 第4節の、AI処理（対話）に伴うデータ保管の一文。対話ログを扱わないときは出さない */
+const aiDataSecurityNote = keepsConversationLogs
+  ? siteConfig.managingParty
+    ? "AI処理に伴うデータ保管についても、最新のセキュリティ対策を講じます。"
+    : "AI処理に伴うデータ保管についても、必要なセキュリティ対策を講じます。"
+  : "";
+const storedDataLabel = keepsConversationLogs
+  ? "取得した個人情報および対話ログ"
+  : "取得した個人情報";
 
 /** 問い合わせ先がGoogleフォームか（フォームの扱いの段落を出すかどうか）。短縮URL（forms.gle）も含める */
 const isGoogleFormContact = [
@@ -54,7 +70,11 @@ export default function PrivacyPage() {
             items={[
               "氏名、年齢、性別、住所、電話番号、職業、メールアドレス",
               "個人ごとに割り当てられたIDやパスワード、その他識別可能な記号",
-              `運営者の提供するサービスである${siteConfig.siteName}におけるAIインタビュー機能（以下「${interviewFeatureName}」といいます。）を通じて取得される対話ログ、音声データ、および行動履歴`,
+              ...(showInterview
+                ? [
+                    `運営者の提供するサービスである${siteConfig.siteName}におけるAIインタビュー機能（以下「${interviewFeatureName}」といいます。）を通じて取得される対話ログ、音声データ、および行動履歴`,
+                  ]
+                : []),
               "他の情報と容易に照合することができ、それにより特定の個人を識別できることとなるもの",
             ]}
           />
@@ -84,16 +104,20 @@ export default function PrivacyPage() {
               第三者への情報提供について」に定める場合を除きます）。
             </LegalParagraph>
           )}
-          <LegalParagraph>
-            なお、{interviewFeatureName}
-            を通じて運営者が取得した回答内容については、運営者は、以下の通り取り扱います。
-          </LegalParagraph>
-          <LegalList
-            items={[
-              "ユーザーが回答した内容は、本人が明示的に拒否した場合を除き、当ウェブサイトや報告書等で公開される可能性があります。",
-              "統計的利用：取得したデータは、個人を特定できない統計情報に加工した上で、第三者へ公表する場合があります。",
-            ]}
-          />
+          {showInterview && (
+            <>
+              <LegalParagraph>
+                なお、{interviewFeatureName}
+                を通じて運営者が取得した回答内容については、運営者は、以下の通り取り扱います。
+              </LegalParagraph>
+              <LegalList
+                items={[
+                  "ユーザーが回答した内容は、本人が公開に同意した場合に、当ウェブサイトや報告書等で公開されることがあります。",
+                  "統計的利用：取得したデータは、個人を特定できない統計情報に加工した上で、第三者へ公表する場合があります。",
+                ]}
+              />
+            </>
+          )}
         </section>
 
         <section className="space-y-4">
@@ -103,7 +127,11 @@ export default function PrivacyPage() {
           </LegalParagraph>
           <LegalList
             items={[
-              `「2. 個人情報の収集方法と使用範囲」に定める${interviewFeatureName}を通じて運営者が取得した回答内容の公開`,
+              ...(showInterview
+                ? [
+                    `「2. 個人情報の収集方法と使用範囲」に定める${interviewFeatureName}を通じて運営者が取得した回答内容の公開`,
+                  ]
+                : []),
               "利用者本人の同意がある場合",
               "統計的なデータなど、個人を特定できない状態で提供する場合",
               "法令に基づく開示請求（裁判所・警察等）があった場合",
@@ -116,8 +144,8 @@ export default function PrivacyPage() {
           <LegalSectionTitle>4. 安全管理措置</LegalSectionTitle>
           <LegalParagraph>
             {siteConfig.managingParty
-              ? "個人情報の適切な管理を行うために、責任者を定め、厳正な管理体制を構築しています。AI処理に伴うデータ保管についても、最新のセキュリティ対策を講じます。"
-              : "個人情報は運営者が責任をもって適切に管理します。AI処理に伴うデータ保管についても、必要なセキュリティ対策を講じます。"}
+              ? `個人情報の適切な管理を行うために、責任者を定め、厳正な管理体制を構築しています。${aiDataSecurityNote}`
+              : `個人情報は運営者が責任をもって適切に管理します。${aiDataSecurityNote}`}
           </LegalParagraph>
         </section>
 
@@ -137,8 +165,8 @@ export default function PrivacyPage() {
           {/* 政治資金規正法は政党に適用される法令のため、政党運営時のみ言及する */}
           <LegalParagraph>
             {siteConfig.managingParty
-              ? "取得した個人情報および対話ログは、法令（政治資金規正法等）に基づき必要な期間（原則7年間）保管した後、適切な方法で廃棄・削除します。"
-              : "取得した個人情報および対話ログは、利用目的の達成に必要な期間および法令で保管が求められる期間に限り保管し、その後は適切な方法で廃棄・削除します。"}
+              ? `${storedDataLabel}は、法令（政治資金規正法等）に基づき必要な期間（原則7年間）保管した後、適切な方法で廃棄・削除します。`
+              : `${storedDataLabel}は、利用目的の達成に必要な期間および法令で保管が求められる期間に限り保管し、その後は適切な方法で廃棄・削除します。`}
           </LegalParagraph>
         </section>
 
@@ -152,8 +180,10 @@ export default function PrivacyPage() {
         <section className="space-y-4">
           <LegalSectionTitle>8. お問い合わせ窓口</LegalSectionTitle>
           <LegalParagraph>
-            個人情報の確認・修正・削除、または{interviewFeatureName}
-            の回答公開に関する取り消し等のご相談は、下記までご連絡ください。
+            個人情報の確認・修正・削除
+            {showInterview &&
+              `、または${interviewFeatureName}の回答公開に関する取り消し等`}
+            のご相談は、下記までご連絡ください。
           </LegalParagraph>
           <LegalParagraph>お問い合わせ窓口</LegalParagraph>
           <LegalParagraph>
