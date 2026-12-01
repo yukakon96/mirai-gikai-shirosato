@@ -43,7 +43,11 @@ export default function TermsPage() {
           </LegalParagraph>
 
           <div className="space-y-3">
-            <LegalSubSectionTitle>不適切な投稿・入力行為</LegalSubSectionTitle>
+            <LegalSubSectionTitle>
+              {hasConversationFeature
+                ? "不適切な投稿・入力行為"
+                : "不適切な投稿"}
+            </LegalSubSectionTitle>
             <LegalParagraph>
               {hasConversationFeature
                 ? "以下の内容を含む投稿、AIへの入力、または対話を行うことを禁止します。"
