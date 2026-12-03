@@ -21,7 +21,7 @@ const processor = unified()
   .use(rehypeStringify);
 
 const WRAPPER_OPEN =
-  '<div class="table-scroll" role="region" aria-label="表（横にスクロールできます）" tabindex="0">';
+  '<div class="table-scroll" role="region" aria-label="表" tabindex="0">';
 
 describe("shouldKeepCellOnOneLine", () => {
   it.each([
@@ -29,16 +29,23 @@ describe("shouldKeepCellOnOneLine", () => {
     ["687,172"],
     ["△5,707"],
     ["1人目"],
+    ["第1子"],
     ["１２３"],
-  ])("数字を含む短い値「%s」は1行にする", (text) => {
+    ["1,234,567,890円"],
+    ["  50,000円  "],
+    ["12345678901234567890"],
+  ])("数字と単位でできた値「%s」は1行にする", (text) => {
     expect(shouldKeepCellOnOneLine(text)).toBe(true);
   });
 
   it.each([
     ["区分"],
     [""],
+    ["令和8年度予算"],
+    ["1 保健衛生費"],
+    ["123456789012345678901"],
     ["令和8年度から令和11年度までの常北学校給食センター配送委託業務"],
-  ])("数字を含まない値・長い文章「%s」は折り返す", (text) => {
+  ])("数字のない値・言葉のマス・長いマス「%s」は折り返す", (text) => {
     expect(shouldKeepCellOnOneLine(text)).toBe(false);
   });
 });

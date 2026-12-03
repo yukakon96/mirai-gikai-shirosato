@@ -7,22 +7,33 @@ export const TABLE_SCROLL_CLASS = "table-scroll";
 /** 改行させないマスに付けるクラス名（bill-content.tsx のスタイル指定と対応） */
 export const NOWRAP_CELL_CLASS = "cell-nowrap";
 
-/** これ以下の長さで数字を含むマスは、金額や人数とみなして改行させない */
-const NOWRAP_MAX_LENGTH = 12;
+/** 1行で出すマスの文字数の上限（これより長いマスは折り返す） */
+const NOWRAP_MAX_LENGTH = 20;
+
+/** 数字・記号・単位として扱う文字（これを除いた残りで「値らしさ」を見る） */
+const NUMERIC_AND_UNIT_CHARS =
+  /[0-9０-９,，.．/\s△▲+\-−%％円億万千百人件個戸台回年月日歳㎥㎡]/g;
+
+/** 数字・単位以外に残ってよい文字数（「1人目」の「目」、「第1子」の「第・子」など） */
+const MAX_NON_NUMERIC_CHARS = 2;
 
 /**
  * 表のマスの文字を、途中で改行させずに1行で出すかを決める
  *
- * 「24万5千円」「687,172」「1人目」のような、数字を含む短い値だけを対象にする。
- * 長い文章のマスは、これまでどおり折り返す。
+ * 「24万5千円」「1,234,567,890円」「△5,707」「1人目」のような、
+ * 数字と単位でできた値だけを対象にする。「令和8年度予算」のような
+ * 言葉のマスや長い文章のマスは、これまでどおり折り返す。
  */
 export function shouldKeepCellOnOneLine(text: string): boolean {
   const trimmed = text.trim();
-  return (
-    trimmed.length > 0 &&
-    trimmed.length <= NOWRAP_MAX_LENGTH &&
-    /[0-9０-９]/.test(trimmed)
-  );
+  if (trimmed.length === 0 || trimmed.length > NOWRAP_MAX_LENGTH) {
+    return false;
+  }
+  if (!/[0-9０-９]/.test(trimmed)) {
+    return false;
+  }
+  const rest = trimmed.replace(NUMERIC_AND_UNIT_CHARS, "");
+  return rest.length <= MAX_NON_NUMERIC_CHARS;
 }
 
 function textOf(node: ElementContent): string {
@@ -68,7 +79,8 @@ export function rehypeWrapTables() {
         properties: {
           className: [TABLE_SCROLL_CLASS],
           role: "region",
-          ariaLabel: "表（横にスクロールできます）",
+          // 収まる表もあるので、スクロールできるかは言い切らない
+          ariaLabel: "表",
           tabIndex: 0,
         },
         children: [node],
