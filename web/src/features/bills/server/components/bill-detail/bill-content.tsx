@@ -46,7 +46,7 @@ export async function BillContent({ bill }: BillContentProps) {
             [&_td]:border [&_td]:border-gray-300 [&_td]:px-3 [&_td]:py-2
             [&_tr:nth-child(even)]:bg-gray-50
             [&_.table-scroll]:overflow-x-auto [&_.table-scroll]:mb-4 [&_.table-scroll>table]:mb-0
-            [&_table]:break-normal
+            [&_table]:break-normal [&_table]:[overflow-wrap:anywhere]
             [&_table:has(th:nth-child(5))]:min-w-[36rem]
             [&_.cell-nowrap]:whitespace-nowrap
           "

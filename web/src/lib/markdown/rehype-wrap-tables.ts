@@ -14,8 +14,8 @@ const NOWRAP_MAX_LENGTH = 20;
 const NUMERIC_AND_UNIT_CHARS =
   /[0-9０-９,，.．/\s△▲+\-−%％円億万千百人件個戸台回年月日歳㎥㎡]/g;
 
-/** 数字・単位以外に残ってよい文字数（「1人目」の「目」、「第1子」の「第・子」など） */
-const MAX_NON_NUMERIC_CHARS = 2;
+/** 数字・単位を除いたあとに残ってよい文字（「1人目」の「目」、「第1子」の「第・子」など） */
+const ALLOWED_LEFTOVER_CHARS = /^[第目子号次期]{0,2}$/;
 
 /**
  * 表のマスの文字を、途中で改行させずに1行で出すかを決める
@@ -33,7 +33,7 @@ export function shouldKeepCellOnOneLine(text: string): boolean {
     return false;
   }
   const rest = trimmed.replace(NUMERIC_AND_UNIT_CHARS, "");
-  return rest.length <= MAX_NON_NUMERIC_CHARS;
+  return ALLOWED_LEFTOVER_CHARS.test(rest);
 }
 
 function textOf(node: ElementContent): string {
