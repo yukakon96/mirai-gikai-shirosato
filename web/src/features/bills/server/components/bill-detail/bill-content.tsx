@@ -17,7 +17,8 @@ export async function BillContent({ bill }: BillContentProps) {
   // 表まわり（末尾4行）：.table-scroll と .cell-nowrap は
   // lib/markdown/rehype-wrap-tables.ts が付ける。列が5本以上の表だけ最小幅を
   // 36rem（576px）にしてスマホでは表だけを横スクロールさせる。パソコン幅の
-  // 本文枠（604px）より小さくして、パソコンでは横スクロールが出ないようにしている
+  // 本文枠（604px）より小さくして、ふつうの表ではパソコンで横スクロールが
+  // 出ないようにしている（長い金額が何列も並ぶ表は、表の中だけスクロールする）
   return (
     <div
       className="
@@ -46,7 +47,7 @@ export async function BillContent({ bill }: BillContentProps) {
             [&_td]:border [&_td]:border-gray-300 [&_td]:px-3 [&_td]:py-2
             [&_tr:nth-child(even)]:bg-gray-50
             [&_.table-scroll]:overflow-x-auto [&_.table-scroll]:mb-4 [&_.table-scroll>table]:mb-0
-            [&_table]:break-normal [&_table]:[overflow-wrap:anywhere]
+            [&_table]:[word-break:normal] [&_table]:[overflow-wrap:anywhere]
             [&_table:has(th:nth-child(5))]:min-w-[36rem]
             [&_.cell-nowrap]:whitespace-nowrap
           "
