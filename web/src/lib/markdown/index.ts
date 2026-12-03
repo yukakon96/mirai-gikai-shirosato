@@ -14,6 +14,7 @@ import { rehypeEmbedYouTube } from "./rehype-embed-youtube";
 import { rehypeExternalLinks } from "./rehype-external-links";
 import { rehypeInjectElement } from "./rehype-inject-element";
 import { rehypeWrapSections } from "./rehype-wrap-sections";
+import { rehypeWrapTables } from "./rehype-wrap-tables";
 import { remarkFallbackBold } from "./remark-fallback-bold";
 
 // rehypeSanitizeのスキーマをカスタマイズ
@@ -73,6 +74,8 @@ export async function parseMarkdown(markdown: string): Promise<ReactElement> {
     .use(rehypeSanitize, sanitizeSchema)
     .use(rehypeExternalLinks)
     .use(rehypeEmbedYouTube)
+    // sanitize の後に付ける（包む div の class・role・tabindex を残すため）
+    .use(rehypeWrapTables)
     .run(mdast);
 
   // hast → React Element（部分水和）
