@@ -37,9 +37,11 @@ jobs:
           SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
 
       # マイグレーション適用（idempotent）
+      # CLI v3 の db push は既定で手元（local）のDBに向かうため、
+      # --remote でリンク済みのプロジェクトを指定し、--yes で確認を省く
       - name: Supabase db push
         run: |
-          supabase db push --include-all
+          supabase db push --remote --include-all --yes
           supabase config push
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
