@@ -39,10 +39,14 @@ jobs:
       # マイグレーション適用（idempotent）
       # CLI v3 の db push は既定で手元（local）のDBに向かうため、
       # --remote でリンク済みのプロジェクトを指定し、--yes で確認を省く
+      #
+      # `supabase config push` は行わない。config.toml は手元の開発用の設定
+      # （メール確認なし・匿名ログインあり・site_url=127.0.0.1 など）のため、
+      # 本番に流すとログインまわりの設定がゆるくなる。本番の Auth 設定は
+      # Supabase の画面で手で管理する。
       - name: Supabase db push
         run: |
           supabase db push --remote --include-all --yes
-          supabase config push
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
 
