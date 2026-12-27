@@ -27,6 +27,10 @@ describe("getBillStatusLabel", () => {
     expect(getBillStatusLabel("rejected")).toBe("否決");
   });
 
+  it("returns '報告' for reported", () => {
+    expect(getBillStatusLabel("reported")).toBe("報告");
+  });
+
   it("returns the status string as-is for unknown status", () => {
     // biome-ignore lint/suspicious/noExplicitAny: テスト用に未知のステータスを渡す
     expect(getBillStatusLabel("unknown_status" as any)).toBe("unknown_status");

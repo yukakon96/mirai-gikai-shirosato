@@ -12,7 +12,7 @@ export function getCardStatusLabel(status: BillStatusEnum): string {
     case "rejected":
       return "否決";
     case "reported":
-      return "専決処分報告";
+      return "報告";
     default:
       return "議案上程前";
   }
