@@ -78,7 +78,7 @@ export function getBillStatusLabel(status: BillStatus): string {
     case "partially_adopted":
       return "趣旨採択";
     case "reported":
-      return "専決処分報告";
+      return "報告";
     default:
       return status;
   }
