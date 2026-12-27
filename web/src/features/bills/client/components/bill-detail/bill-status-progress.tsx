@@ -12,6 +12,8 @@ interface BillStatusProgressProps {
 
 interface StatusBadgeProps {
   message: string;
+  // 下向き三角形は進捗バーを指すので、バーを出さないときは付けない
+  showPointer: boolean;
 }
 
 interface ProgressStepProps {
@@ -44,7 +46,7 @@ const STATUS_LABELS: Record<BillStatusEnum, string> = {
 };
 
 // ステータスバッジコンポーネント
-function StatusBadge({ message }: StatusBadgeProps) {
+function StatusBadge({ message, showPointer }: StatusBadgeProps) {
   if (!message) return null;
 
   return (
@@ -53,14 +55,16 @@ function StatusBadge({ message }: StatusBadgeProps) {
         <span className="text-base font-medium text-black">{message}</span>
       </div>
       {/* 下向き三角形 */}
-      <div
-        className="absolute left-1/2 -translate-x-1/2 w-0 h-0"
-        style={{
-          borderLeft: "7.5px solid transparent",
-          borderRight: "7.5px solid transparent",
-          borderTop: "7.5px solid var(--color-mirai-progress-fill)",
-        }}
-      />
+      {showPointer && (
+        <div
+          className="absolute left-1/2 -translate-x-1/2 w-0 h-0"
+          style={{
+            borderLeft: "7.5px solid transparent",
+            borderRight: "7.5px solid transparent",
+            borderTop: "7.5px solid var(--color-mirai-progress-fill)",
+          }}
+        />
+      )}
     </div>
   );
 }
@@ -108,6 +112,8 @@ export function BillStatusProgress({
   statusNote,
 }: BillStatusProgressProps) {
   const isPreparing = status === "preparing";
+  // 報告は議会が採決しないので、議案上程→可決/否決の進み具合を出さない
+  const hasProgress = status !== "reported";
   const currentStep = getCurrentStep(status);
   const statusMessage = STATUS_LABELS[status] ?? "";
 
@@ -125,7 +131,7 @@ export function BillStatusProgress({
       <div className="bg-white rounded-lg border p-6">
         <div className="flex flex-col items-center gap-7">
           {/* ステータスメッセージバッジ */}
-          <StatusBadge message={statusMessage} />
+          <StatusBadge message={statusMessage} showPointer={hasProgress} />
           {/* ステータス備考 */}
           {statusNote && (
             <p className="text-sm text-gray-600 text-center -mt-4">
@@ -133,38 +139,40 @@ export function BillStatusProgress({
             </p>
           )}
 
-          {/* プログレスライン */}
-          <div className="relative w-full max-w-md">
-            {/* 背景ライン */}
-            <div className="absolute top-[5.5px] left-0 w-full h-[1px] bg-gray-300" />
+          {/* プログレスライン（報告は採決がないので出さない） */}
+          {hasProgress && (
+            <div className="relative w-full max-w-md">
+              {/* 背景ライン */}
+              <div className="absolute top-[5.5px] left-0 w-full h-[1px] bg-gray-300" />
 
-            {/* アクティブライン */}
-            {!isPreparing && currentStep > 0 && (
-              <div
-                className="absolute top-[5px] left-0 h-0.5 bg-primary transition-all duration-300"
-                style={{ width: `${Math.min(progressWidth, 100)}%` }}
-              />
-            )}
+              {/* アクティブライン */}
+              {!isPreparing && currentStep > 0 && (
+                <div
+                  className="absolute top-[5px] left-0 h-0.5 bg-primary transition-all duration-300"
+                  style={{ width: `${Math.min(progressWidth, 100)}%` }}
+                />
+              )}
 
-            {/* ステップドット */}
-            <div className="relative flex justify-around">
-              {orderedSteps.map((step, index) => {
-                const stepNumber = index + 1;
-                const isActive = getStepState(stepNumber) === "active";
+              {/* ステップドット */}
+              <div className="relative flex justify-around">
+                {orderedSteps.map((step, index) => {
+                  const stepNumber = index + 1;
+                  const isActive = getStepState(stepNumber) === "active";
 
-                return (
-                  <ProgressStep
-                    key={stepNumber}
-                    label={step.label}
-                    stepNumber={stepNumber}
-                    currentStep={currentStep}
-                    isActive={isActive}
-                    isPreparing={isPreparing}
-                  />
-                );
-              })}
+                  return (
+                    <ProgressStep
+                      key={stepNumber}
+                      label={step.label}
+                      stepNumber={stepNumber}
+                      currentStep={currentStep}
+                      isActive={isActive}
+                      isPreparing={isPreparing}
+                    />
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </>

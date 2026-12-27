@@ -17,6 +17,8 @@ describe("BillStatusBadge", () => {
     ["plenary_session", "本会議採決中"],
     ["approved", "可決"],
     ["rejected", "否決"],
+    ["adopted", "採択"],
+    ["partially_adopted", "趣旨採択"],
     ["preparing", "議案上程前"],
   ] as const)("%s は「%s」と表示する", (status, expected) => {
     render(<BillStatusBadge status={status} />);
