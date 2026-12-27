@@ -22,6 +22,14 @@ describe("getCardStatusLabel", () => {
     expect(getCardStatusLabel("reported")).toBe("報告");
   });
 
+  it("adopted → 採択", () => {
+    expect(getCardStatusLabel("adopted")).toBe("採択");
+  });
+
+  it("partially_adopted → 趣旨採択", () => {
+    expect(getCardStatusLabel("partially_adopted")).toBe("趣旨採択");
+  });
+
   it("preparing → 議案上程前", () => {
     expect(getCardStatusLabel("preparing")).toBe("議案上程前");
   });
@@ -46,6 +54,13 @@ describe("getStatusVariant", () => {
 
   it("reported → default", () => {
     expect(getStatusVariant("reported")).toBe("default");
+  });
+
+  it.each([
+    ["adopted", "default"],
+    ["partially_adopted", "default"],
+  ] as const)("%s → %s", (status, expected) => {
+    expect(getStatusVariant(status)).toBe(expected);
   });
 
   it("preparing → muted", () => {
