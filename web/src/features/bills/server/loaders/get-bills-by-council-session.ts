@@ -3,6 +3,7 @@ import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/ge
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
 import { CACHE_TAGS } from "@/lib/cache-tags";
 import type { BillWithContent } from "../../shared/types";
+import { sortBillsForDisplay } from "../../shared/utils/sort-bills-for-display";
 import {
   findPublishedBillsByDietSession,
   findTagsByBillIds,
@@ -52,7 +53,7 @@ const _getCachedBillsByCouncilSession = unstable_cache(
       };
     });
 
-    return billsWithContent;
+    return sortBillsForDisplay(billsWithContent);
   },
   ["bills-by-council-session"],
   {

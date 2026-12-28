@@ -5,6 +5,7 @@ import { getPreviousCouncilSession } from "@/features/council-sessions/server/lo
 import type { CouncilSession } from "@/features/council-sessions/shared/types";
 import { CACHE_TAGS } from "@/lib/cache-tags";
 import type { BillWithContent } from "../../shared/types";
+import { sortBillsForDisplay } from "../../shared/utils/sort-bills-for-display";
 import {
   findPreviousSessionBills,
   findTagsByBillIds,
@@ -77,7 +78,7 @@ const _getCachedPreviousSessionBills = unstable_cache(
       };
     });
 
-    return billsWithContent;
+    return sortBillsForDisplay(billsWithContent);
   },
   ["previous-session-bills"],
   {

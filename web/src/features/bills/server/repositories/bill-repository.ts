@@ -229,8 +229,9 @@ export async function findPublishedBillsByDietSession(
     .eq("council_session_id", councilSessionId)
     .eq("publish_status", "published")
     .eq("bill_contents.difficulty_level", difficultyLevel)
-    .order("status_order", { ascending: true })
-    .order("published_at", { ascending: false });
+    // 提出日の新しい順。議案番号の数の順はアプリ側（sortBillsForDisplay）
+    .order("published_at", { ascending: false, nullsFirst: false })
+    .order("bill_number", { ascending: true });
 
   if (error) {
     throw new Error(
@@ -270,8 +271,9 @@ export async function findPreviousSessionBills(
     .eq("council_session_id", councilSessionId)
     .eq("publish_status", "published")
     .eq("bill_contents.difficulty_level", difficultyLevel)
-    .order("status_order", { ascending: true })
-    .order("published_at", { ascending: false })
+    // 提出日の新しい順。議案番号の数の順はアプリ側（sortBillsForDisplay）
+    .order("published_at", { ascending: false, nullsFirst: false })
+    .order("bill_number", { ascending: true })
     .limit(limit);
 
   if (error) {

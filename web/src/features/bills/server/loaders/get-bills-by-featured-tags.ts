@@ -4,6 +4,7 @@ import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/type
 import { getActiveCouncilSession } from "@/features/council-sessions/server/loaders/get-active-council-session";
 import { CACHE_TAGS } from "@/lib/cache-tags";
 import type { BillsByTag } from "../../shared/types";
+import { sortBillsForDisplay } from "../../shared/utils/sort-bills-for-display";
 import {
   findFeaturedTags,
   findPublishedBillsByTag,
@@ -87,7 +88,7 @@ const _getCachedBillsByFeaturedTags = unstable_cache(
             description: tag.description ?? undefined,
             priority: tag.featured_priority ?? -1,
           },
-          bills,
+          bills: sortBillsForDisplay(bills),
         };
       })
     );
