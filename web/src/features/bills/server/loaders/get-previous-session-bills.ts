@@ -49,11 +49,13 @@ const _getCachedPreviousSessionBills = unstable_cache(
     councilSessionId: string,
     difficultyLevel: DifficultyLevelEnum
   ): Promise<BillWithContent[]> => {
-    const data = await findPreviousSessionBills(
+    const allBills = await findPreviousSessionBills(
       councilSessionId,
-      difficultyLevel,
-      MAX_PREVIEW_BILLS
+      difficultyLevel
     );
+
+    // 表示順に並べてから上位だけを残す
+    const data = sortBillsForDisplay(allBills).slice(0, MAX_PREVIEW_BILLS);
 
     if (data.length === 0) {
       return [];
@@ -78,7 +80,7 @@ const _getCachedPreviousSessionBills = unstable_cache(
       };
     });
 
-    return sortBillsForDisplay(billsWithContent);
+    return billsWithContent;
   },
   ["previous-session-bills"],
   {

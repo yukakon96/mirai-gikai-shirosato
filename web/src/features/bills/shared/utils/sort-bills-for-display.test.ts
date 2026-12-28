@@ -78,6 +78,41 @@ describe("sortBillsForDisplay", () => {
     expect(numbers(sorted)).toEqual(["議案第52号", "議案"]);
   });
 
+  it("同じ日なら時刻が違っても議案番号順にする", () => {
+    const sorted = sortBillsForDisplay([
+      bill("議案第60号", "2026-10-14T18:30:00+09:00"),
+      bill("議案第9号", "2026-10-14T09:00:00+09:00"),
+      bill("議案第52号", "2026-10-14T23:59:00+09:00"),
+    ]);
+
+    expect(numbers(sorted)).toEqual(["議案第9号", "議案第52号", "議案第60号"]);
+  });
+
+  it("日本時間で日をまたぐと別の日として扱う", () => {
+    // UTC では同じ 2026-10-14 だが、日本時間では 14日 と 15日
+    const sorted = sortBillsForDisplay([
+      bill("議案第1号", "2026-10-14T10:00:00Z"),
+      bill("議案第99号", "2026-10-14T16:00:00Z"),
+    ]);
+
+    expect(numbers(sorted)).toEqual(["議案第99号", "議案第1号"]);
+  });
+
+  it("全角の議案番号も半角と同じに扱う", () => {
+    const day = "2026-10-14T10:00:00+09:00";
+    const sorted = sortBillsForDisplay([
+      bill("議案第６０号", day),
+      bill("議案第9号", day),
+      bill("議案第５２号", day),
+    ]);
+
+    expect(numbers(sorted)).toEqual([
+      "議案第9号",
+      "議案第５２号",
+      "議案第６０号",
+    ]);
+  });
+
   it("元の配列は変えない", () => {
     const original = [
       bill("議案第52号", "2026-10-14T10:00:00+09:00"),

@@ -42,7 +42,7 @@ function FooterLogoSection() {
         <Image
           src="/img/logo.svg"
           alt={siteConfig.siteName}
-          width={150}
+          width={128}
           height={128}
           className="h-auto"
         />

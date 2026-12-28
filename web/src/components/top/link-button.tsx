@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 
 interface LinkButtonProps {
   href: string;
-  icon: {
+  /** 先頭に出すアイコン。省略すると文字だけになる */
+  icon?: {
     src: string;
     alt: string;
     width: number;
@@ -29,13 +30,15 @@ export function LinkButton({
       className="w-fit max-w-full whitespace-normal rounded-full px-6 py-3 h-auto"
     >
       <a href={href} target={target} rel={rel}>
-        <Image
-          src={icon.src}
-          alt={icon.alt}
-          width={icon.width}
-          height={icon.height}
-          className="flex-shrink-0"
-        />
+        {icon && (
+          <Image
+            src={icon.src}
+            alt={icon.alt}
+            width={icon.width}
+            height={icon.height}
+            className="flex-shrink-0"
+          />
+        )}
         <span className="text-[15px] font-bold">{children}</span>
         <Image
           src="/icons/arrow-right.svg"

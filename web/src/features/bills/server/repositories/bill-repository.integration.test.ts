@@ -333,7 +333,7 @@ describe("bill-repository 統合テスト", () => {
   // ============================================================
 
   describe("findPreviousSessionBills", () => {
-    it("前回の定例会の公開済み議案を件数制限ありで取得できる", async () => {
+    it("前回の定例会の公開済み議案を取得できる", async () => {
       const session = await createTestCouncilSession();
       councilSessionIds.push(session.id);
 
@@ -351,16 +351,16 @@ describe("bill-repository 統合テスト", () => {
       await createTestBillContent(bill1.id, { difficulty_level: "normal" });
       await createTestBillContent(bill2.id, { difficulty_level: "normal" });
 
-      const result = await findPreviousSessionBills(session.id, "normal", 1);
+      const result = await findPreviousSessionBills(session.id, "normal");
 
-      expect(result).toHaveLength(1);
+      expect(result).toHaveLength(2);
     });
 
     it("公開済み議案がない場合は空配列を返す", async () => {
       const session = await createTestCouncilSession();
       councilSessionIds.push(session.id);
 
-      const result = await findPreviousSessionBills(session.id, "normal", 10);
+      const result = await findPreviousSessionBills(session.id, "normal");
 
       expect(result).toEqual([]);
     });
