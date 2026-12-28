@@ -109,24 +109,24 @@
   /*
    * Gradient endpoints
    * ★ 本家（team-mirai）と同じグラデーションは使用しないこと。
-   * 下記はニュートラルなプレースホルダーのため、fork 時に独自の配色へ変更する。
+   * 城里町版は稲穂の黄土系（淡い稲色）に変更済み。
    * @see FORK_GUIDELINES.md 4. カラーテーマの変更
    */
-  --color-mirai-gradient-start: #9fc0d8;
-  --color-mirai-gradient-end: #cfe1ec;
+  --color-mirai-gradient-start: #f0cf85;
+  --color-mirai-gradient-end: #f3e6c8;
 
   /*
    * --- 議事録ベース UI（homeLayout: "archive"）用カラー・トークン（archive-*） ---
-   * 下記はニュートラルなプレースホルダー配色（スレートブルー系 --primary: #4f6d8c に調和）。
-   * fork 時に自地域のブランドカラーへ合わせて変更し、WCAG AA（4.5:1 以上）を満たす値に調整すること。
+   * 城里町版のブランドカラー（稲穂の黄土系 --primary: #8a5a12）に合わせた配色。
+   * 変更するときは WCAG AA（4.5:1 以上）を満たす値に調整すること。
    */
-  --color-archive-accent: #37506b; /* リンク・強調文字・バー塗り（白比 8.4:1） */
-  --color-archive-accent-hover: #283c52; /* hover（白比 11.2:1） */
-  --color-archive-accent-deep: #24364a; /* 淡色面上の濃い文字 */
-  --color-archive-pill-bg: #d4e2ee; /* ナビ現在地・状態ピル背景 */
-  --color-archive-pill-text: #1f3347; /* pill-bg 上の文字（9.6:1） */
-  --color-archive-hero: #eaf1f7; /* ヒーロー面 */
-  --color-archive-surface-tint: #f2f6fa; /* サブ面・ホバー・「いまここ」 */
+  --color-archive-accent: #65400a; /* リンク・強調文字・バー塗り（白比 9.2:1） */
+  --color-archive-accent-hover: #4b2f07; /* hover（白比 12.3:1） */
+  --color-archive-accent-deep: #3d2605; /* 淡色面上の濃い文字 */
+  --color-archive-pill-bg: #f0e0c4; /* ナビ現在地・状態ピル背景 */
+  --color-archive-pill-text: #4a3308; /* pill-bg 上の文字（9.1:1） */
+  --color-archive-hero: #faf3e4; /* ヒーロー面 */
+  --color-archive-surface-tint: #fbf7ee; /* サブ面・ホバー・「いまここ」 */
   --color-archive-surface-sub: #f6f4ee; /* 定例会カード等（ベージュ寄り） */
   --color-archive-beige-text: #4a4336; /* mirai-surface-warm 上の文字 */
   --color-archive-coral-bg: #fde2d6; /* テーマタイル差し色（アイコン面） */
@@ -145,13 +145,13 @@
   --popover-foreground: oklch(0.145 0 0);
   /*
    * ★ primary カラーは本家（team-mirai）と同じ値を使用しないこと。
-   * 下記はニュートラルなプレースホルダーのため、fork 時に独自の配色へ変更する。
+   * 城里町版は稲穂の黄土系に変更済み。
    * 変更時は layout.tsx の themeColor と web/public/manifest.json の
    * theme_color も合わせて更新すること。
    * @see FORK_GUIDELINES.md 4. カラーテーマの変更
    */
-  --primary: #4f6d8c;
-  --primary-accent: #37506b;
+  --primary: #8a5a12;
+  --primary-accent: #65400a;
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
