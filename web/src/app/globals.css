@@ -77,7 +77,7 @@
   --color-mirai-surface: #ffffff;
   --color-mirai-surface-light: #eef3ec; /* ページの外側 */
   --color-mirai-surface-grouped: #eef3ec; /* 行のホバー・淡い面 */
-  --color-mirai-surface-muted: #e4ece1; /* 帯・ピル（白比 1.2・文字は #1f2937 で 12.4:1） */
+  --color-mirai-surface-muted: #e4ece1; /* 帯・ピル（白比 1.2・文字は #1f2937 で 12.1:1） */
   --color-mirai-surface-tag: #e4ece1;
   --color-mirai-surface-warm: #eae6dd; /* 注意書きの面（黄土に寄せたベージュ） */
 

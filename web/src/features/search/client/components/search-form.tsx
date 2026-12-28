@@ -42,7 +42,7 @@ export function SearchForm() {
               variant="outline"
               size="sm"
               onClick={() => router.push(routes.search(kw))}
-              className="h-auto px-3 py-1 text-xs border-mirai-border rounded-full text-mirai-text-secondary hover:bg-mirai-surface"
+              className="h-auto px-3 py-1 text-xs border-mirai-border rounded-full text-mirai-text-secondary hover:bg-mirai-surface-grouped"
             >
               {kw}
             </Button>
