@@ -68,13 +68,24 @@
   --color-mirai-text-subtle: #666666;
   --color-mirai-text-close: #9f9b9b;
 
-  /* Surface / Background */
-  --color-mirai-surface: #f7f4f0;
-  --color-mirai-surface-light: #eeeeee;
-  --color-mirai-surface-grouped: #f2f2f7;
-  --color-mirai-surface-muted: #e5e5ea;
-  --color-mirai-surface-tag: #e8e8e8;
-  --color-mirai-surface-warm: #eae6dd;
+  /*
+   * Surface / Background
+   * 城里町版は「白と深緑」。本文の面は白、ページの外側と帯・ピルは淡い緑。
+   * ひな形の青みがかったグレー（#eeeeee・#f2f2f7・#e5e5ea）は、金色の
+   * ロゴ・ボタンとぶつかるため使わない。
+   */
+  --color-mirai-surface: #ffffff;
+  --color-mirai-surface-light: #eef3ec; /* ページの外側 */
+  --color-mirai-surface-grouped: #eef3ec; /* 行のホバー・淡い面 */
+  --color-mirai-surface-muted: #e4ece1; /* 帯・ピル（白比 1.2・文字は #1f2937 で 12.4:1） */
+  --color-mirai-surface-tag: #e4ece1;
+  --color-mirai-surface-warm: #eae6dd; /* 注意書きの面（黄土に寄せたベージュ） */
+
+  /* 深緑（フッターのベタ塗り・切替スイッチのON） */
+  --color-mirai-green: #29452f;
+  --color-mirai-footer-text: #ffffff; /* 深緑の上で 10.6:1 */
+  --color-mirai-footer-link: #e8efe6; /* 9.0:1 */
+  --color-mirai-footer-note: #c3d2c3; /* 免責の小さな文字（6.7:1） */
 
   /* Border */
   --color-mirai-border: #d2d2d2;
@@ -273,7 +284,7 @@
   }
 
   .bg-mirai-light-gradient {
-    background-image: linear-gradient(to bottom, #e2f6f3, #eef6e2);
+    background-image: linear-gradient(to bottom, #eef3ec, #f6f9f4);
   }
 
   .bg-mirai-white-fade {
