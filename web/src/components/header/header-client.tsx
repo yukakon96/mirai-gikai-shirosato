@@ -40,19 +40,29 @@ export function HeaderClient({ difficultyLevel, sessions }: HeaderClientProps) {
               className="flex items-center space-x-2"
               aria-label="ホーム"
             >
-              {siteConfig.features.showTeamMiraiSection && (
-                <Image
-                  src="/img/logo.svg"
-                  alt={siteConfig.siteName}
-                  width={42}
-                  height={36}
-                />
-              )}
+              {/*
+                城里町版のロゴ（稲穂）。ひな形ではここがチームみらいの
+                ロゴだったため showTeamMiraiSection で隠していたが、
+                独自ロゴに差し替えたので常に出す
+              */}
+              {/*
+                unoptimized が要る理由は FooterLogoSection のコメントを参照
+              */}
+              <Image
+                src="/img/logo.svg"
+                alt=""
+                width={36}
+                height={36}
+                className="h-9 w-9 shrink-0"
+                unoptimized
+              />
               <div
                 className={
                   isArchiveLayout
                     ? "text-sm sm:text-base font-bold whitespace-nowrap"
-                    : "text-xl font-bold"
+                    : // 375px では text-xl のままだと、サイト名と難易度切替が
+                      // 押し合ってどちらも折れる。狭い画面だけ1段小さくする
+                      "text-base sm:text-xl font-bold"
                 }
               >
                 {siteConfig.siteName}
@@ -63,8 +73,14 @@ export function HeaderClient({ difficultyLevel, sessions }: HeaderClientProps) {
           {isArchiveLayout && <DesktopNav />}
 
           {/* Navigation */}
+          {/*
+            狭い画面では間隔を詰める。難易度切替が出るページ（トップ・議案
+            詳細）では、sm（このリポジトリでは 500px）未満だとサイト名に
+            使える幅が足りず、2〜3文字ずつ折り返してしまうため
+            （360px で サイト名3行→2行）
+          */}
           <nav
-            className="flex items-center space-x-2"
+            className="flex items-center space-x-1 sm:space-x-2"
             aria-label="補助ナビゲーション"
           >
             {showDifficultySelector && (

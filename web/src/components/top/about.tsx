@@ -60,15 +60,12 @@ export function About() {
                 </p>
 
                 <div className="flex flex-col gap-4">
-                  <LinkButton
-                    href="https://team-mir.ai/"
-                    icon={{
-                      src: "/img/logo.svg",
-                      alt: "",
-                      width: 23,
-                      height: 22,
-                    }}
-                  >
+                  {/*
+                    アイコンは付けない。チームみらいのロゴは使えず
+                    （FORK_GUIDELINES 2）、こちらのロゴを置くと
+                    チームみらいのロゴだと誤解されるため
+                  */}
+                  <LinkButton href="https://team-mir.ai/">
                     「チームみらい」について
                   </LinkButton>
 

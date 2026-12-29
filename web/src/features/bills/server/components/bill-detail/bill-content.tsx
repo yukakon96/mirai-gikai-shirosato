@@ -1,4 +1,5 @@
 import { parseMarkdown } from "@/lib/markdown";
+import { AiSummaryNotice } from "../../../client/components/bill-detail/ai-summary-notice";
 import type { BillWithContent } from "../../../shared/types";
 
 interface BillContentProps {
@@ -20,8 +21,10 @@ export async function BillContent({ bill }: BillContentProps) {
   // 本文枠（604px）より小さくして、ふつうの表ではパソコンで横スクロールが
   // 出ないようにしている（長い金額が何列も並ぶ表は、表の中だけスクロールする）
   return (
-    <div
-      className="
+    <>
+      <AiSummaryNotice />
+      <div
+        className="
             markdown-content max-w-none text-base
             [&_h1]:text-2xl [&_h1]:font-bold [&_h1]:mb-4
             [&_h2]:text-[22px] [&_h2]:font-bold [&_h2]:mb-4
@@ -51,8 +54,9 @@ export async function BillContent({ bill }: BillContentProps) {
             [&_table:has(th:nth-child(5))]:min-w-[36rem]
             [&_.cell-nowrap]:whitespace-nowrap
           "
-    >
-      {content}
-    </div>
+      >
+        {content}
+      </div>
+    </>
   );
 }

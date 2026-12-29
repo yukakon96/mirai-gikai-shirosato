@@ -58,6 +58,20 @@ export const policyLinks: FooterPolicyLink[] = [
     href: routes.privacy(),
   },
   /**
+   * 問い合わせ先。FAQ・プライバシーポリシーからも同じ URL に飛べるが、
+   * どのページからでも連絡先にたどり着けるようフッターにも置く。
+   * 未設定・プレースホルダのままなら 404 するリンクを出さない。
+   */
+  ...(isPlaceholderUrl(siteConfig.operator.contactUrl)
+    ? []
+    : [
+        {
+          label: "お問い合わせ",
+          href: siteConfig.operator.contactUrl,
+          external: true,
+        },
+      ]),
+  /**
    * AGPL-3.0 第13条により、稼働中のバージョンのソースコード入手手段の提示が必要。
    * siteConfig.sourceCodeUrl が未設定、またはテンプレートのプレースホルダのままの場合は
    * 表示されない（＝ライセンス違反状態）ため、fork 時は必ず自身の公開リポジトリ URL を

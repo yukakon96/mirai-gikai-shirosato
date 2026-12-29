@@ -112,7 +112,12 @@ export const siteConfig = {
    * 利用規約・プライバシーポリシー・問い合わせ先・運営者の立場開示に使用します。
    */
   operator: {
-    /** 運営者名（個人名・団体名）。プライバシーポリシー・利用規約などの法的な表記で使う */
+    /**
+     * 運営者名（個人名・団体名）。プライバシーポリシー・利用規約などの法的な表記で使う。
+     * 法的な表記では主語になるため、空にすると規約・ポリシーの文が成り立たない。
+     * 全ページのフッターにも出るが、そちらは
+     * `features.showOperatorInFooter` で別に消せる。
+     */
     name: "近藤友香" as string,
     /** 問い合わせ先 URL（SNS アカウント・フォーム等） */
     contactUrl: contactFormUrl as string,
@@ -155,6 +160,15 @@ export const siteConfig = {
     pressConferences: false as boolean,
     /** 横断検索・テーマから探す */
     search: true as boolean,
+    /**
+     * フッターに運営者名（operator.name）を出すか
+     *
+     * 誰が運営しているかを全ページで見せたいときに true。
+     * 個人名を全ページに出すかは運営者ごとに判断が分かれるため、
+     * 規約・ポリシーの法的な表記（operator.name を主語に使う）とは切り離してある。
+     * false にしても規約・ポリシーの表記は変わらない。
+     */
+    showOperatorInFooter: true as boolean,
     /** AIチャット機能（議案への質問・テキスト選択からの質問）*/
     aiChat: false as boolean,
     /**

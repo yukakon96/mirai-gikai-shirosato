@@ -5,6 +5,7 @@ import { getPreviousCouncilSession } from "@/features/council-sessions/server/lo
 import type { CouncilSession } from "@/features/council-sessions/shared/types";
 import { CACHE_TAGS } from "@/lib/cache-tags";
 import type { BillWithContent } from "../../shared/types";
+import { sortBillsForDisplay } from "../../shared/utils/sort-bills-for-display";
 import {
   findPreviousSessionBills,
   findTagsByBillIds,
@@ -48,11 +49,13 @@ const _getCachedPreviousSessionBills = unstable_cache(
     councilSessionId: string,
     difficultyLevel: DifficultyLevelEnum
   ): Promise<BillWithContent[]> => {
-    const data = await findPreviousSessionBills(
+    const allBills = await findPreviousSessionBills(
       councilSessionId,
-      difficultyLevel,
-      MAX_PREVIEW_BILLS
+      difficultyLevel
     );
+
+    // 表示順に並べてから上位だけを残す
+    const data = sortBillsForDisplay(allBills).slice(0, MAX_PREVIEW_BILLS);
 
     if (data.length === 0) {
       return [];

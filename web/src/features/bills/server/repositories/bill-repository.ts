@@ -229,8 +229,9 @@ export async function findPublishedBillsByDietSession(
     .eq("council_session_id", councilSessionId)
     .eq("publish_status", "published")
     .eq("bill_contents.difficulty_level", difficultyLevel)
-    .order("status_order", { ascending: true })
-    .order("published_at", { ascending: false });
+    // 提出日の新しい順。議案番号の数の順はアプリ側（sortBillsForDisplay）
+    .order("published_at", { ascending: false, nullsFirst: false })
+    .order("bill_number", { ascending: true });
 
   if (error) {
     throw new Error(
@@ -242,12 +243,15 @@ export async function findPublishedBillsByDietSession(
 }
 
 /**
- * 前回の定例会の公開済み議案を取得（件数制限あり）
+ * 前回の定例会の公開済み議案を取得（取得に失敗しても空配列を返す）
+ *
+ * プレビューは数件しか出さないが、ここでは会期の全件を返す。DB の order は
+ * 議案番号を文字として並べるため、DB 側で件数を絞ると「報告」だけが残るなど
+ * 表示順の上位と一致しない。絞り込みは sortBillsForDisplay のあとで行う。
  */
 export async function findPreviousSessionBills(
   councilSessionId: string,
-  difficultyLevel: DifficultyLevelEnum,
-  limit: number
+  difficultyLevel: DifficultyLevelEnum
 ) {
   const supabase = createAdminClient();
   const { data, error } = await supabase
@@ -270,9 +274,9 @@ export async function findPreviousSessionBills(
     .eq("council_session_id", councilSessionId)
     .eq("publish_status", "published")
     .eq("bill_contents.difficulty_level", difficultyLevel)
-    .order("status_order", { ascending: true })
-    .order("published_at", { ascending: false })
-    .limit(limit);
+    // 提出日の新しい順。議案番号の数の順はアプリ側（sortBillsForDisplay）
+    .order("published_at", { ascending: false, nullsFirst: false })
+    .order("bill_number", { ascending: true });
 
   if (error) {
     console.error("Failed to fetch previous session bills:", error);

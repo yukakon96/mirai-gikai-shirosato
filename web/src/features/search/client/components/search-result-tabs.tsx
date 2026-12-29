@@ -32,7 +32,7 @@ const isArchiveLayout = siteConfig.homeLayout === "archive";
 const SECTION_LIMIT = isArchiveLayout ? 4 : 3;
 const RESULT_CARD_CLASS = isArchiveLayout
   ? "flex h-full flex-col border border-mirai-border rounded-xl p-4 bg-white hover:bg-archive-surface-tint transition-colors"
-  : "block border border-mirai-border rounded-lg p-4 bg-white hover:bg-mirai-surface transition-colors";
+  : "block border border-mirai-border rounded-lg p-4 bg-white hover:bg-mirai-surface-grouped transition-colors";
 
 function BillCard({ bill }: { bill: BillSearchResult }) {
   return (
@@ -231,7 +231,7 @@ export function SearchResultTabs({ query, results }: Props) {
               "rounded-full px-4 border transition-colors",
               tab === key
                 ? "bg-mirai-text text-white border-mirai-text hover:bg-mirai-text hover:text-white"
-                : "bg-white text-mirai-text-secondary border-mirai-border hover:bg-mirai-surface",
+                : "bg-white text-mirai-text-secondary border-mirai-border hover:bg-mirai-surface-grouped",
             ].join(" ")}
           >
             {TAB_LABELS[key]}

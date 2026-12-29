@@ -7,9 +7,10 @@ export function BillDisclaimer() {
       {/* データの出典について */}
       <div className="space-y-3">
         <h3 className="text-sm font-bold text-black">掲載コンテンツについて</h3>
+        {/* 文面を変えるときは AiSummaryNotice と /faq も合わせること */}
         <p className="text-xs leading-relaxed text-mirai-text-note">
           掲載されている議案情報は、{siteConfig.councilName}
-          に上程された議案などの公開情報を基に、AIを活用しながら背景情報を整理したものです。
+          に上程された議案などの公開情報を基に、AIが自動で要約したものです。人によるファクトチェックは行っていません。詳しくは、必ず町の議案書などの一次ソースをご確認ください。
         </p>
       </div>
 

@@ -68,13 +68,35 @@
   --color-mirai-text-subtle: #666666;
   --color-mirai-text-close: #9f9b9b;
 
-  /* Surface / Background */
-  --color-mirai-surface: #f7f4f0;
-  --color-mirai-surface-light: #eeeeee;
-  --color-mirai-surface-grouped: #f2f2f7;
-  --color-mirai-surface-muted: #e5e5ea;
-  --color-mirai-surface-tag: #e8e8e8;
-  --color-mirai-surface-warm: #eae6dd;
+  /*
+   * Surface / Background
+   * 城里町版は「白と深緑」。本文の面は白、ページの外側と帯・ピルは淡い緑。
+   * ひな形の青みがかったグレー（#eeeeee・#f2f2f7・#e5e5ea）は、金色の
+   * ロゴ・ボタンとぶつかるため使わない。
+   */
+  --color-mirai-surface: #ffffff;
+  --color-mirai-surface-light: #eef3ec; /* ページの外側 */
+  --color-mirai-surface-grouped: #eef3ec; /* 行のホバー・淡い面 */
+  --color-mirai-surface-muted: #e4ece1; /* 帯・ピル（白比 1.2・文字は #1f2937 で 12.1:1） */
+  --color-mirai-surface-tag: #e4ece1;
+  --color-mirai-surface-warm: #eae6dd; /* 注意書きの面（黄土に寄せたベージュ） */
+
+  /*
+   * 深緑（フッターのベタ塗り・切替スイッチのON・会期の状態ピル・ロゴのタイルの地・
+   * OS に見せる色）
+   * ロゴと OS に見せる色は CSS 変数を読めないので、同じ値を直接書いてある。
+   * 変えたら次もそろえること。
+   *   - web/public/img/logo.svg と、そこから作る icons/pwa/ の4枚・
+   *     img/ogp-logo.png・ogp.jpg（作り直し）
+   *   - web/src/config/brand.ts の themeColor（layout.tsx はここから取る）
+   *   - web/public/manifest.json の theme_color
+   *     （JSON なので import できず、手で同じ値を書く）
+   * brand.test.ts がずれを見張っている。
+   */
+  --color-mirai-green: #29452f;
+  --color-mirai-footer-text: #ffffff; /* 深緑の上で 10.6:1 */
+  --color-mirai-footer-link: #e8efe6; /* 9.0:1 */
+  --color-mirai-footer-note: #c3d2c3; /* 免責の小さな文字（6.7:1） */
 
   /* Border */
   --color-mirai-border: #d2d2d2;
@@ -109,24 +131,24 @@
   /*
    * Gradient endpoints
    * ★ 本家（team-mirai）と同じグラデーションは使用しないこと。
-   * 下記はニュートラルなプレースホルダーのため、fork 時に独自の配色へ変更する。
+   * 城里町版は稲穂の黄土系（淡い稲色）に変更済み。
    * @see FORK_GUIDELINES.md 4. カラーテーマの変更
    */
-  --color-mirai-gradient-start: #9fc0d8;
-  --color-mirai-gradient-end: #cfe1ec;
+  --color-mirai-gradient-start: #f0cf85;
+  --color-mirai-gradient-end: #f3e6c8;
 
   /*
    * --- 議事録ベース UI（homeLayout: "archive"）用カラー・トークン（archive-*） ---
-   * 下記はニュートラルなプレースホルダー配色（スレートブルー系 --primary: #4f6d8c に調和）。
-   * fork 時に自地域のブランドカラーへ合わせて変更し、WCAG AA（4.5:1 以上）を満たす値に調整すること。
+   * 城里町版のブランドカラー（稲穂の黄土系 --primary: #8a5a12）に合わせた配色。
+   * 変更するときは WCAG AA（4.5:1 以上）を満たす値に調整すること。
    */
-  --color-archive-accent: #37506b; /* リンク・強調文字・バー塗り（白比 8.4:1） */
-  --color-archive-accent-hover: #283c52; /* hover（白比 11.2:1） */
-  --color-archive-accent-deep: #24364a; /* 淡色面上の濃い文字 */
-  --color-archive-pill-bg: #d4e2ee; /* ナビ現在地・状態ピル背景 */
-  --color-archive-pill-text: #1f3347; /* pill-bg 上の文字（9.6:1） */
-  --color-archive-hero: #eaf1f7; /* ヒーロー面 */
-  --color-archive-surface-tint: #f2f6fa; /* サブ面・ホバー・「いまここ」 */
+  --color-archive-accent: #65400a; /* リンク・強調文字・バー塗り（白比 9.2:1） */
+  --color-archive-accent-hover: #4b2f07; /* hover（白比 12.3:1） */
+  --color-archive-accent-deep: #3d2605; /* 淡色面上の濃い文字 */
+  --color-archive-pill-bg: #f0e0c4; /* ナビ現在地・状態ピル背景 */
+  --color-archive-pill-text: #4a3308; /* pill-bg 上の文字（9.1:1） */
+  --color-archive-hero: #faf3e4; /* ヒーロー面 */
+  --color-archive-surface-tint: #fbf7ee; /* サブ面・ホバー・「いまここ」 */
   --color-archive-surface-sub: #f6f4ee; /* 定例会カード等（ベージュ寄り） */
   --color-archive-beige-text: #4a4336; /* mirai-surface-warm 上の文字 */
   --color-archive-coral-bg: #fde2d6; /* テーマタイル差し色（アイコン面） */
@@ -145,13 +167,14 @@
   --popover-foreground: oklch(0.145 0 0);
   /*
    * ★ primary カラーは本家（team-mirai）と同じ値を使用しないこと。
-   * 下記はニュートラルなプレースホルダーのため、fork 時に独自の配色へ変更する。
-   * 変更時は layout.tsx の themeColor と web/public/manifest.json の
-   * theme_color も合わせて更新すること。
+   * 城里町版は稲穂の黄土系に変更済み。
+   * 変更時は web/src/config/brand.ts の primary も合わせて更新すること。
+   * OS に見せる色（layout.tsx の themeColor・manifest.json の theme_color）は
+   * アイコンに合わせた深緑で、この色とは連動しない（--color-mirai-green を参照）。
    * @see FORK_GUIDELINES.md 4. カラーテーマの変更
    */
-  --primary: #4f6d8c;
-  --primary-accent: #37506b;
+  --primary: #8a5a12;
+  --primary-accent: #65400a;
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
@@ -273,7 +296,7 @@
   }
 
   .bg-mirai-light-gradient {
-    background-image: linear-gradient(to bottom, #e2f6f3, #eef6e2);
+    background-image: linear-gradient(to bottom, #eef3ec, #f6f9f4);
   }
 
   .bg-mirai-white-fade {

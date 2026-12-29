@@ -5,14 +5,22 @@ import { siteConfig } from "@/config/site.config";
 export function Hero() {
   return (
     <div className="relative w-full h-[80vh] min-h-[400px] md:h-[70vh]">
+      {/*
+        背景は PNG ではなく SVG。next/image は PNG を WebP に非可逆圧縮して
+        配るが、ほぼ平らなグラデーションはその圧縮でブロック状の段差（筋）に
+        なる。元の画像を1ピクセルずつ計算してディザをかけても配信側で消され、
+        quality を 90〜100 に上げても消えなかった（2026/12/29 実測）。
+        SVG は圧縮を通らず、ブラウザが画面の解像度でそのまま描く。
+        unoptimized の事情は footer.tsx のロゴのコメントを参照。
+      */}
       <Image
-        src="/img/hero_background.png"
+        src="/img/hero_background.svg"
         alt={siteConfig.councilName}
         fill
         priority
         className="object-cover"
         sizes="100vw"
-        quality={85}
+        unoptimized
       />
       <div className="absolute bottom-[30vh] left-0 right-0 py-4">
         <Container>

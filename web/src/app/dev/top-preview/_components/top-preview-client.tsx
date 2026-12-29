@@ -249,6 +249,7 @@ features: {
   committeeMinutes: ${features.committeeMinutes} as boolean,
   pressConferences: ${features.pressConferences} as boolean,
   search: ${features.search} as boolean,
+  showOperatorInFooter: true as boolean,
   aiChat: ${features.aiChat} as boolean,
   aiInterview: false as boolean,
   showTeamMiraiSection: false as boolean,

@@ -1,16 +1,33 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ロゴ">
 <!--
-  サイトロゴ（プレースホルダー）
+  サイトロゴ（みらい議会＠城里町）
 
-  ★ fork 時は必ず独自のロゴに差し替えてください。
-     チームみらいのロゴを使用することはできません。
+  城里町の稲穂をかたどったマーク。
+  地は深緑 #29452F、穂は上3つが白、下2つが稲穂の金 #F0CF85。
+  地は globals.css のカラートークン mirai-green、金は
+  mirai-gradient-start（brand.ts の gradientStart）と同じ値。
+  SVG はカラートークンを読めないので直接書いている。
+  ボタン等の primary（黄土）とは連動しない。
+  どちらかを変えたら、このファイルと、ここから書き出した画像
+  （web/public/icons/pwa/ の4枚・img/ogp-logo.png・ogp.jpg）も作り直すこと。
+
+  この説明を <svg> より前に置かないこと。next/image は先頭1024バイトだけを
+  見て画像かどうかを決めるので（image-optimizer.js の detectContentType）、
+  開きタグがそこから押し出されると画像と見なされず 400 になる。
+  コメントの中にハイフン2つ（XMLのコメント終端と同じ並び）も書かないこと。
+  書くとSVGがXMLとして壊れ、ブラウザが画像を表示しなくなる。
+  トークン名は先頭のハイフン2つを省いて書いてある。
   @see FORK_GUIDELINES.md 2. ロゴの変更
 -->
-<svg width="42" height="36" viewBox="0 0 42 36" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ロゴ">
-  <rect x="1" y="1" width="40" height="34" rx="7" fill="#4F6D8C"/>
-  <path d="M21 7.5 32.5 14H9.5L21 7.5Z" fill="#FFFFFF"/>
-  <rect x="9.5" y="16" width="23" height="2.2" rx="1.1" fill="#FFFFFF"/>
-  <rect x="12" y="20" width="2.6" height="7" rx="1.3" fill="#FFFFFF"/>
-  <rect x="19.7" y="20" width="2.6" height="7" rx="1.3" fill="#FFFFFF"/>
-  <rect x="27.4" y="20" width="2.6" height="7" rx="1.3" fill="#FFFFFF"/>
-  <rect x="9.5" y="28.3" width="23" height="2.2" rx="1.1" fill="#FFFFFF"/>
+  <rect width="64" height="64" rx="14" fill="#29452F"/>
+  <path d="M32 54 L32 22" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#FFFFFF">
+    <ellipse cx="32" cy="14" rx="4" ry="7"/>
+    <ellipse cx="23" cy="23" rx="4" ry="7" transform="rotate(-35 23 23)"/>
+    <ellipse cx="41" cy="23" rx="4" ry="7" transform="rotate(35 41 23)"/>
+  </g>
+  <g fill="#F0CF85">
+    <ellipse cx="23" cy="36" rx="4" ry="7" transform="rotate(-35 23 36)"/>
+    <ellipse cx="41" cy="36" rx="4" ry="7" transform="rotate(35 41 36)"/>
+  </g>
 </svg>

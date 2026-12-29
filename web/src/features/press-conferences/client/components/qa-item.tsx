@@ -29,7 +29,7 @@ export function QaItem({ item, defaultOpen = false }: Props) {
         className={`w-full h-auto justify-start rounded-none flex items-center gap-3 px-4 py-3.5 text-left whitespace-normal transition-colors ${
           isOpen
             ? "bg-mirai-gradient-end hover:bg-mirai-gradient-end"
-            : "bg-white hover:bg-mirai-surface"
+            : "bg-white hover:bg-mirai-surface-grouped"
         }`}
       >
         <span className="shrink-0 w-6 h-6 rounded-full bg-primary/20 text-primary-accent text-xs font-bold flex items-center justify-center">

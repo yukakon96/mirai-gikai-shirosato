@@ -78,8 +78,13 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
-  /** globals.css の --primary と揃えること（FORK_GUIDELINES 4. カラーテーマの変更） */
-  themeColor: "#4f6d8c",
+  /**
+   * ブラウザのアドレスバー・PWA のスプラッシュの色。
+   * アイコンに合わせた深緑で、ボタン等の --primary（黄土）とは別。
+   * 値の正本は brand.ts の themeColor（globals.css の
+   * --color-mirai-green と同じ値）。@see FORK_GUIDELINES.md 4
+   */
+  themeColor: brandColors.themeColor,
 };
 
 export default function RootLayout({
