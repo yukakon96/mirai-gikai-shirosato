@@ -82,7 +82,7 @@ WSL2 を使わずに Windows のまま進めることもできます。その場
 | **fork 直後の GitHub・ローカル設定をする** | `gh repo set-default`・Issues / Actions / Dependabot 有効化・`.github/CODEOWNERS` 更新・`supabase/config.toml` の `project_id` 変更 | fork手順 セクション4 |
 | サービス名を「みらい議会＠地域名」形式にする | `web/src/config/site.config.ts` の `siteName` | FORK_GUIDELINES 1 |
 | ロゴ・アイコンを独自のものに差し替える | `web/public/img/logo.svg`、`web/public/icons/pwa/` | FORK_GUIDELINES 2 |
-| OGP画像・ヒーロー画像を差し替える | `web/public/ogp.jpg`、`web/public/img/hero_background.png` | FORK_GUIDELINES 3 |
+| OGP画像・ヒーロー画像を差し替える | `web/public/ogp.jpg`、`web/public/img/hero_background.svg`（城里町版で `.png` から変更。理由は fork手順 セクション5） | FORK_GUIDELINES 3 |
 | カラーテーマを独自の配色に変える | `web/src/app/globals.css`、`web/src/config/brand.ts` | FORK_GUIDELINES 4 |
 | 免責文言を表示する | `features.showTeamMiraiSection` を `false` に（既定） | FORK_GUIDELINES 5 |
 | **自分のリポジトリURLを設定する** | `web/src/config/site.config.ts` の `sourceCodeUrl` | FORK_GUIDELINES 6 / AGPL §13 |

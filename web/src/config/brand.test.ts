@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// logo.svg を実際に XML として読んで確かめるため（DOMParser を使う）。
+// SVG を実際に XML として読んで確かめるため（DOMParser を使う）。
 // jsdom は devDependencies に入っているが @types/jsdom は無いので、
 // 直接 import せず、この環境指定で入る DOMParser を使う。
 import { readFileSync } from "node:fs";
@@ -85,6 +85,44 @@ describe("brandColors", () => {
 });
 
 /**
+ * 手で（スクリプトで）書いている SVG は、壊れていても見た目では気づけない。
+ * 2026/12/29 に、ロゴで2通りの壊し方を両方やってしまった。
+ */
+describe.each([
+  ["public/img/logo.svg"],
+  ["public/img/hero_background.svg"],
+])("%s", (path) => {
+  const svg = readFileFromWebRoot(path);
+
+  /**
+   * XML はコメントの中にハイフン2つを許さない（終端と同じ並びのため）。
+   * CSS 変数名を `--primary` のように書くとこれに触れて全体が壊れる。
+   */
+  it("XML として読める", () => {
+    const parsed = new DOMParser().parseFromString(svg, "image/svg+xml");
+
+    // 壊れていると parsererror 要素が入る（例外にはならない）
+    expect(parsed.querySelector("parsererror")?.textContent ?? null).toBeNull();
+    expect(parsed.documentElement.tagName).toBe("svg");
+  });
+
+  /**
+   * next/image は先頭 1024 バイトだけを見て画像かどうかを決める
+   * （next/dist/server/image-optimizer.js の detectContentType）。
+   * 開きタグがそこに収まっていないと「画像ではない」と見なされ 400 になる。
+   * 説明を <svg> の前に置いて実際に越えた。
+   * いまはどの SVG も unoptimized でこの経路を通らないので、これは
+   * unoptimized を外したときのための保険。
+   * 「1024 以内」ではなく「先頭」を見るのは、バイト位置を探す書き方だと
+   * 説明文の中の <svg> という字を拾ってしまい、本当に越えていても
+   * 気づけないため。説明は開きタグの後ろに置く。
+   */
+  it("<svg> で始まる", () => {
+    expect(svg.startsWith("<svg ")).toBe(true);
+  });
+});
+
+/**
  * ロゴも CSS 変数を読めないので、同じ色を SVG に直接書いている。
  * しかも SVG から書き出した PNG/JPG が6枚あり、ズレても画面では気づきにくい。
  * （タイルの地は --primary ではなく --color-mirai-green。brand.ts の注記を参照）
@@ -104,32 +142,6 @@ describe("logo.svg", () => {
       m[1].toLowerCase()
     );
   }
-
-  /**
-   * 壊れていても見た目では気づけないので、実際に読んで確かめる。
-   * 2026/12/29 に、コメントに `--primary` と書いて XML を壊した
-   * （XML はコメントの中にハイフン2つを許さない。終端と同じ並びのため）。
-   */
-  it("XML として読める", () => {
-    const parsed = new DOMParser().parseFromString(logoSvg, "image/svg+xml");
-
-    // 壊れていると parsererror 要素が入る（例外にはならない）
-    expect(parsed.querySelector("parsererror")?.textContent ?? null).toBeNull();
-    expect(parsed.documentElement.tagName).toBe("svg");
-  });
-
-  /**
-   * next/image は先頭 1024 バイトだけを見て画像かどうかを決める
-   * （next/dist/server/image-optimizer.js の detectContentType）。
-   * 開きタグがそこに収まっていないと「画像ではない」と見なされ 400 になる。
-   * 2026/12/29 に、説明を <svg> の前に置いて実際に越えた。
-   * 「1024 以内」ではなく「先頭」を見るのは、バイト位置を探す書き方だと
-   * 説明文の中の <svg> という字を拾ってしまい、本当に越えていても
-   * 気づけないため。説明は開きタグの後ろに置く。
-   */
-  it("<svg> で始まる", () => {
-    expect(logoSvg.startsWith("<svg ")).toBe(true);
-  });
 
   it("タイルの地が globals.css の --color-mirai-green と一致する", () => {
     const green = readThemeVariable(globalsCss, "color-mirai-green");

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1608 2680" width="1608" height="2680" role="presentation">
+<!--
+  トップのヒーロー背景（みらい議会＠城里町）
+
+  稲穂色から、下のページの淡い緑へつながるグラデーションと、白い円2つ。
+  PNG ではなく SVG なのは、next/image の WebP 圧縮が、ほぼ平らな
+  グラデーションにブロック状の段差（筋）を作るため。SVG は圧縮を通らず、
+  ブラウザが画面の解像度でそのまま描く。hero.tsx では unoptimized 付き。
+
+  このまま手で直せる。色は stop の3つ。グラデーションの終点 x2・y2 は
+  「縦85%・横15%」の向きを表す。hero.tsx の object-cover で
+  縦の真ん中しか見えないので、その範囲に上＝稲穂色・下＝淡い緑が収まるよう
+  offset を決めてある。終わりの色は globals.css のトークンではなく、下に続く帯
+  （mirai-surface-muted）とページの外側（mirai-surface-light）のあいだの色。
+
+  コメントの中にハイフン2つ（XMLのコメント終端と同じ並び）を書かないこと。
+  書くと XML として壊れ、ブラウザが画像を出さなくなる。
+  また、unoptimized を外して /_next/image を通す形に戻すなら、この説明を
+  <svg> より前に置かないこと。next/image は先頭1024バイトだけを見て画像か
+  どうかを決めるので、開きタグが押し出されると 400 になる。
+-->
+  <defs>
+    <linearGradient id="hero" x1="0" y1="0" x2="0.2013" y2="1.1409">
+      <stop offset="0.0" stop-color="#F4ECD8"/>
+      <stop offset="0.28" stop-color="#EFE8CA"/>
+      <stop offset="0.82" stop-color="#E9EEE4"/>
+      <stop offset="1.0" stop-color="#E9EEE4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1608" height="2680" fill="url(#hero)"/>
+  <circle cx="1320" cy="480" r="600" fill="#FFFFFF" fill-opacity="0.4706"/>
+  <circle cx="320" cy="2180" r="680" fill="#FFFFFF" fill-opacity="0.4706"/>
+</svg>
