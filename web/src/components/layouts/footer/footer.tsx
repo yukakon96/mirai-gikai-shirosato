@@ -22,6 +22,7 @@ export function Footer() {
         {siteConfig.features.showTeamMiraiSection && <FooterLogoSection />}
         <FooterPrimaryLinks />
         <FooterPolicies />
+        <FooterOperator />
         {siteConfig.features.showTeamMiraiSection ? (
           <FooterCopyright />
         ) : (
@@ -96,6 +97,26 @@ function FooterPolicies() {
         ))}
       </ul>
     </div>
+  );
+}
+
+/**
+ * 運営者名の表示。
+ * 利用規約・プライバシーポリシーでは siteConfig.operator.name を名乗っているので、
+ * どのページからでも誰が運営しているか分かるようフッターにも出す。
+ *
+ * 消すときは siteConfig.features.showOperatorInFooter を false にする。
+ * operator.name は規約・ポリシーの本文で主語に使っていて空にできないため、
+ * フッターに出すかどうかは別のフラグで持っている。
+ */
+function FooterOperator() {
+  if (!siteConfig.features.showOperatorInFooter || !siteConfig.operator.name) {
+    return null;
+  }
+  return (
+    <p className="mb-5 text-[12px] font-semibold text-mirai-footer-link">
+      運営者：{siteConfig.operator.name}
+    </p>
   );
 }
 
