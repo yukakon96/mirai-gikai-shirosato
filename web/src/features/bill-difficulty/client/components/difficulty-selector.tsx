@@ -75,7 +75,13 @@ export function DifficultySelector({
         {label != null ? (
           label
         ) : (
-          <span>
+          /*
+            whitespace-nowrap が無いと、幅の狭い画面で「詳」「し」「く」の
+            3行に折れる（375px のヘッダーで発生）。
+            この既定のラベルが出るのはヘッダーと議案詳細のカードの2か所。
+            label を渡す側（desktop-menu）は長さがまちまちなので付けない。
+          */
+          <span className="whitespace-nowrap">
             <span className="hidden md:inline-block">説明をもっと</span>詳しく
           </span>
         )}

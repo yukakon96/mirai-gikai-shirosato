@@ -64,17 +64,28 @@ describe("brandColors", () => {
     );
   });
 
-  it("layout.tsx の themeColor と一致する", () => {
-    const layout = readFileFromWebRoot("src/app/layout.tsx");
-    const themeColor = layout.match(/themeColor:\s*"([^"]+)"/)?.[1];
+  /**
+   * OS に見せる色はアイコンに合わせた深緑で、primary（黄土）とは別。
+   * 1か所だけ直しても画面では気づけないので、同じ値を持つ
+   * brand.ts・globals.css・manifest.json が揃っているかと、
+   * layout.tsx がその値を直接書いていないかを見る。
+   */
+  it("themeColor が globals.css の --color-mirai-green と一致する", () => {
+    expect(readThemeVariable(globalsCss, "color-mirai-green")).toBe(
+      brandColors.themeColor
+    );
+  });
 
-    expect(themeColor).toBe(brandColors.primary);
+  it("layout.tsx が themeColor を直接書かず brandColors から取る", () => {
+    const layout = readFileFromWebRoot("src/app/layout.tsx");
+
+    expect(layout).toContain("themeColor: brandColors.themeColor");
   });
 
   it("manifest.json の theme_color と一致する", () => {
     const manifest = JSON.parse(readFileFromWebRoot("public/manifest.json"));
 
-    expect(manifest.theme_color).toBe(brandColors.primary);
+    expect(manifest.theme_color).toBe(brandColors.themeColor);
   });
 
   it("本家（team-mirai）の配色をそのまま使っていない", () => {
