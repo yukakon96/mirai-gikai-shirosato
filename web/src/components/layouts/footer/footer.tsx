@@ -42,13 +42,18 @@ function FooterLogoSection() {
       >
         {/*
           SVG は unoptimized で素のまま配る。next/image は
-          dangerouslyAllowSVG が false のとき SVG を自動で素通しするが、
-          next.config.ts はこれを開発中（isDev）だけ true にしているため、
-          何も書かないと開発中だけ /_next/image を通る。
-          すると開発サーバーの画像キャッシュに焼き付いて、ロゴを直しても
-          古いものが出続ける（2026/12/29 に実際に起きた）。
-          明示しておけば開発中も本番と同じものが出る。SVG は最適化しても
+          dangerouslyAllowSVG が false のとき SVG を自動で素通しするので、
+          本番はこれが無くても素通し。next.config.ts はこれを開発中だけ
+          true にしているため、何も書かないと開発中だけ /_next/image を
+          通り、本番と違う経路になる。
+          ロゴはこの fork で唯一ときどき描き直す SVG で、描き直しが
+          /_next/image 側の制約（先頭1024バイトに開きタグ・XMLの整形式）
+          に触れると、そのとき画像が壊れるだけでなく、壊れた中身が
+          .next/cache/images に残って直したあとも返り続ける
+          （2026/12/29 に発生。実物を直しても、再起動しても戻らなかった）。
+          素通しにしておけばその経路に入らない。SVG は最適化しても
           縮まないので、失うものはない。
+          icons/ などほかの SVG は描き直さないので、付けていない。
         */}
         <Image
           src="/img/logo.svg"

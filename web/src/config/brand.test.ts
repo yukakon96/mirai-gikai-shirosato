@@ -1,3 +1,7 @@
+// @vitest-environment jsdom
+// logo.svg を実際に XML として読んで確かめるため（DOMParser を使う）。
+// jsdom は devDependencies に入っているが @types/jsdom は無いので、
+// 直接 import せず、この環境指定で入る DOMParser を使う。
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -102,21 +106,29 @@ describe("logo.svg", () => {
   }
 
   /**
-   * XML はコメントの中にハイフン2つを許さない（コメントの終わりと同じ
-   * 並びのため）。CSS 変数名を `--primary` のように書くとこれに触れ、
-   * SVG 全体が壊れてブラウザが画像を出さなくなる。
-   * 2026/12/29 に実際に壊した。ファイルを見ても気づけないので機械で見る。
-   * （Node 環境のテストなので DOMParser は使えない）
+   * 壊れていても見た目では気づけないので、実際に読んで確かめる。
+   * 2026/12/29 に、コメントに `--primary` と書いて XML を壊した
+   * （XML はコメントの中にハイフン2つを許さない。終端と同じ並びのため）。
    */
-  it("コメントの中にハイフン2つが無い（XML が壊れる）", () => {
-    const commentBodies = [...logoSvg.matchAll(/<!--([\s\S]*?)-->/g)].map(
-      (m) => m[1]
-    );
+  it("XML として読める", () => {
+    const parsed = new DOMParser().parseFromString(logoSvg, "image/svg+xml");
 
-    expect(commentBodies.length).toBeGreaterThan(0);
-    for (const body of commentBodies) {
-      expect(body).not.toContain("--");
-    }
+    // 壊れていると parsererror 要素が入る（例外にはならない）
+    expect(parsed.querySelector("parsererror")?.textContent ?? null).toBeNull();
+    expect(parsed.documentElement.tagName).toBe("svg");
+  });
+
+  /**
+   * next/image は先頭 1024 バイトだけを見て画像かどうかを決める
+   * （next/dist/server/image-optimizer.js の detectContentType）。
+   * 開きタグがそこに収まっていないと「画像ではない」と見なされ 400 になる。
+   * 2026/12/29 に、説明を <svg> の前に置いて実際に越えた。
+   * 「1024 以内」ではなく「先頭」を見るのは、バイト位置を探す書き方だと
+   * 説明文の中の <svg> という字を拾ってしまい、本当に越えていても
+   * 気づけないため。説明は開きタグの後ろに置く。
+   */
+  it("<svg> で始まる", () => {
+    expect(logoSvg.startsWith("<svg ")).toBe(true);
   });
 
   it("タイルの地が globals.css の --color-mirai-green と一致する", () => {
