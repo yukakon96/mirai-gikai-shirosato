@@ -1,0 +1,61 @@
+name: Supabaseを止めないための毎日の回
+
+# Supabase無料プランは、7日間データベースへの利用がないと止まる。
+# サイトは読み込んだ中身を10分〜1時間おぼえておく作りなので、人が見に来ても
+# キャッシュが効いている間はデータベースまで届かない。
+# そこで「キャッシュを捨てる → トップを開く」の順で、1日1回かならず
+# データベースを読ませる。
+#
+# 必要なシークレット（リポジトリまたは production 環境）：
+#   WEB_URL            公開サイトのURL（末尾のスラッシュなし）
+#   REVALIDATE_SECRET  サイトのキャッシュを捨てる窓口の鍵
+#
+# 注意（どちらも要件定義の3章③に書いたこと）：
+# - フォークしたリポジトリでは Actions が最初から無効。公開のときに
+#   ゆかがActionsタブで1回有効にする。
+# - 60日間リポジトリに動きがないと、GitHubが定期実行を黙って止める。
+#   土曜の回が、この回が動いているかを毎週見る。
+
+on:
+  schedule:
+    # 毎日 03:17 UTC（日本時間 12:17）
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    # WEB_URL をジョブの env に置くのは、ステップの if から読むため。
+    # if では secrets を直接読めない（env・github などの context しか使えない）。
+    env:
+      WEB_URL: ${{ secrets.WEB_URL }}
+    steps:
+      # サイトを公開する前は WEB_URL が無い。そのときは何もしないで終わる。
+      # 飛ばさないと、公開までのあいだ毎日この回が失敗して通知が届く。
+      - name: まだ公開していないことを知らせる
+        if: env.WEB_URL == ''
+        run: |
+          echo "::notice::WEB_URL が無いので何もしません。サイトを公開したら、WEB_URL と REVALIDATE_SECRET を入れてください。"
+
+      - name: キャッシュを捨てる
+        if: env.WEB_URL != ''
+        run: |
+          set -euo pipefail
+          code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST \
+            "${WEB_URL}/api/revalidate" \
+            -H "authorization: Bearer ${REVALIDATE_SECRET}" \
+            -H "content-type: application/json" \
+            -d '{}')
+          echo "revalidate=${code}"
+          test "${code}" = "200"
+        env:
+          REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
+
+      - name: トップを開いてデータベースを読ませる
+        if: env.WEB_URL != ''
+        run: |
+          set -euo pipefail
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 10 \
+            --max-time 60 "${WEB_URL}/")
+          echo "top=${code}"
+          test "${code}" = "200"
