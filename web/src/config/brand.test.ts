@@ -101,6 +101,24 @@ describe("logo.svg", () => {
     );
   }
 
+  /**
+   * XML はコメントの中にハイフン2つを許さない（コメントの終わりと同じ
+   * 並びのため）。CSS 変数名を `--primary` のように書くとこれに触れ、
+   * SVG 全体が壊れてブラウザが画像を出さなくなる。
+   * 2026/12/29 に実際に壊した。ファイルを見ても気づけないので機械で見る。
+   * （Node 環境のテストなので DOMParser は使えない）
+   */
+  it("コメントの中にハイフン2つが無い（XML が壊れる）", () => {
+    const commentBodies = [...logoSvg.matchAll(/<!--([\s\S]*?)-->/g)].map(
+      (m) => m[1]
+    );
+
+    expect(commentBodies.length).toBeGreaterThan(0);
+    for (const body of commentBodies) {
+      expect(body).not.toContain("--");
+    }
+  });
+
   it("タイルの地が globals.css の --color-mirai-green と一致する", () => {
     const green = readThemeVariable(globalsCss, "color-mirai-green");
 

@@ -45,12 +45,16 @@ export function HeaderClient({ difficultyLevel, sessions }: HeaderClientProps) {
                 ロゴだったため showTeamMiraiSection で隠していたが、
                 独自ロゴに差し替えたので常に出す
               */}
+              {/*
+                unoptimized が要る理由は FooterLogoSection のコメントを参照
+              */}
               <Image
                 src="/img/logo.svg"
                 alt=""
                 width={36}
                 height={36}
                 className="h-9 w-9 shrink-0"
+                unoptimized
               />
               <div
                 className={

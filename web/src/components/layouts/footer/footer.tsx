@@ -40,12 +40,23 @@ function FooterLogoSection() {
         href={routes.home()}
         aria-label={`${siteConfig.siteName} トップページ`}
       >
+        {/*
+          SVG は unoptimized で素のまま配る。next/image は
+          dangerouslyAllowSVG が false のとき SVG を自動で素通しするが、
+          next.config.ts はこれを開発中（isDev）だけ true にしているため、
+          何も書かないと開発中だけ /_next/image を通る。
+          すると開発サーバーの画像キャッシュに焼き付いて、ロゴを直しても
+          古いものが出続ける（2026/12/29 に実際に起きた）。
+          明示しておけば開発中も本番と同じものが出る。SVG は最適化しても
+          縮まないので、失うものはない。
+        */}
         <Image
           src="/img/logo.svg"
           alt={siteConfig.siteName}
           width={128}
           height={128}
           className="h-auto"
+          unoptimized
         />
       </Link>
     </div>

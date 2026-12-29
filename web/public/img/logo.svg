@@ -1,13 +1,18 @@
 <!--
   サイトロゴ（みらい議会＠城里町）
 
-  城里町の稲穂をかたどったマーク。地は深緑、穂の下2つだけ稲穂の金。
-  地の #29452F は globals.css の --color-mirai-green、
-  金の #F0CF85 は --color-mirai-gradient-start（brand.ts の gradientStart）と
-  同じ値。SVG は CSS 変数を読めないので直接書いている。
-  ボタン等の --primary（黄土）とは連動しない。
+  城里町の稲穂をかたどったマーク。
+  地は深緑 #29452F、穂は上3つが白、下2つが稲穂の金 #F0CF85。
+  地は globals.css のカラートークン mirai-green、金は
+  mirai-gradient-start（brand.ts の gradientStart）と同じ値。
+  SVG はカラートークンを読めないので直接書いている。
+  ボタン等の primary（黄土）とは連動しない。
   どちらかを変えたら、このファイルと、ここから書き出した画像
   （web/public/icons/pwa/ の4枚・img/ogp-logo.png・ogp.jpg）も作り直すこと。
+
+  このコメントにハイフン2つ（XMLのコメント終端と同じ並び）を書かないこと。
+  書くとSVGがXMLとして壊れ、ブラウザが画像を表示しなくなる。
+  トークン名は先頭のハイフン2つを省いて書いてある。
   @see FORK_GUIDELINES.md 2. ロゴの変更
 -->
 <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ロゴ">

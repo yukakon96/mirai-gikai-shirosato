@@ -12,7 +12,7 @@ export function DesktopMenuLogo() {
       href={routes.home()}
       className="fixed top-6 left-6 z-50 flex items-center gap-6 hover:opacity-90 transition-opacity"
     >
-      {/* ロゴ */}
+      {/* ロゴ（unoptimized が要る理由は footer.tsx のコメントを参照） */}
       <div className="relative w-[116px] h-[98.38px]">
         <Image
           src="/img/logo.svg"
@@ -20,6 +20,7 @@ export function DesktopMenuLogo() {
           fill
           className="object-contain"
           priority
+          unoptimized
         />
       </div>
 
