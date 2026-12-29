@@ -131,14 +131,6 @@ const faqs: FaqItem[] = [
   // AIチャットを使わないときは、対話履歴の説明を出さない
   ...(siteConfig.features.aiChat ? [aiChatHistoryFaq] : []),
   {
-    question: "「注目の議案」はどのような基準で選ばれているのでしょうか？",
-    answer: (
-      <>
-        議案の内容や報道の状況などを見ながら、注目度の高い議案を運営者が選定しています。
-      </>
-    ),
-  },
-  {
     question: "ふりがな（ルビ）はどのようにふっているのですか？",
     answer: (
       <>
