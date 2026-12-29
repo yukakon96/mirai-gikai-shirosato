@@ -10,9 +10,18 @@ name: 解説を本番に反映する
 #     この設定が無いと、Approve待ちをせずそのまま流れてしまう。
 #
 # 必要なシークレット（production 環境に置く。リポジトリ全体には置かない）：
-#   SUPABASE_DB_URL  本番のデータベースへの接続文字列
-#                    postgresql://postgres.<ref>:<パスワード>@<host>:6543/postgres
-#   WEB_URL          公開サイトのURL（末尾のスラッシュなし）
+#   SUPABASE_DB_URL  本番のデータベースへの接続文字列。Session pooler（ポート5432）を使う
+#                    postgresql://postgres.<ref>:<パスワード>@<pooler-host>:5432/postgres
+#                    ・ホストは aws-<番号>-<リージョン>.pooler.supabase.com の形。
+#                      リージョンから組み立てられないので、Supabaseの画面の
+#                      Connect パネルから文字列をそのままコピーする
+#                    ・6543（transaction mode）は1文のあいだだけ接続を貸す方式で、
+#                      psql で SQL ファイルを流す使い方には向かない
+#                    ・直接接続（db.<ref>.supabase.co:5432）はIPv6のみ。
+#                      GitHub Actions のランナーはIPv4なので使えない
+#   WEB_URL          公開サイトのURL（末尾のスラッシュなし）。
+#                    まだ公開していないあいだは空のままでよい。その場合、
+#                    キャッシュを捨てるステップは飛ばして成功で終わる
 #   REVALIDATE_SECRET  サイトのキャッシュを捨てる窓口の鍵（Vercelの環境変数と同じ値）
 
 on:
@@ -32,6 +41,10 @@ jobs:
   apply:
     runs-on: ubuntu-latest
     environment: production
+    # WEB_URL をジョブの env に置くのは、ステップの if から読むため。
+    # if では secrets を直接読めない（env・github などの context しか使えない）。
+    env:
+      WEB_URL: ${{ secrets.WEB_URL }}
     steps:
       - uses: actions/checkout@v5
 
@@ -62,7 +75,10 @@ jobs:
         env:
           PGURL: ${{ secrets.SUPABASE_DB_URL }}
 
+      # サイトを公開する前は WEB_URL が無い。そのときは飛ばす。
+      # 飛ばさないと、本番への反映は終わっているのに job だけ失敗で終わる。
       - name: サイトのキャッシュを捨てる
+        if: env.WEB_URL != ''
         run: |
           set -euo pipefail
           code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST \
@@ -73,5 +89,9 @@ jobs:
           echo "revalidate=${code}"
           test "${code}" = "200"
         env:
-          WEB_URL: ${{ secrets.WEB_URL }}
           REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
+
+      - name: キャッシュを捨てないで終わることを知らせる
+        if: env.WEB_URL == ''
+        run: |
+          echo "::notice::WEB_URL が無いので、サイトのキャッシュを捨てる手順は飛ばしました。本番のデータベースへの反映は終わっています。サイトを公開したら、production 環境に WEB_URL と REVALIDATE_SECRET を入れてください。"

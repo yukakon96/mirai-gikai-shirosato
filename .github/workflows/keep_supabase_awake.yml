@@ -25,8 +25,20 @@ on:
 jobs:
   wake:
     runs-on: ubuntu-latest
+    # WEB_URL をジョブの env に置くのは、ステップの if から読むため。
+    # if では secrets を直接読めない（env・github などの context しか使えない）。
+    env:
+      WEB_URL: ${{ secrets.WEB_URL }}
     steps:
+      # サイトを公開する前は WEB_URL が無い。そのときは何もしないで終わる。
+      # 飛ばさないと、公開までのあいだ毎日この回が失敗して通知が届く。
+      - name: まだ公開していないことを知らせる
+        if: env.WEB_URL == ''
+        run: |
+          echo "::notice::WEB_URL が無いので何もしません。サイトを公開したら、WEB_URL と REVALIDATE_SECRET を入れてください。"
+
       - name: キャッシュを捨てる
+        if: env.WEB_URL != ''
         run: |
           set -euo pipefail
           code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST \
@@ -37,15 +49,13 @@ jobs:
           echo "revalidate=${code}"
           test "${code}" = "200"
         env:
-          WEB_URL: ${{ secrets.WEB_URL }}
           REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
 
       - name: トップを開いてデータベースを読ませる
+        if: env.WEB_URL != ''
         run: |
           set -euo pipefail
           code=$(curl -sS -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 10 \
             --max-time 60 "${WEB_URL}/")
           echo "top=${code}"
           test "${code}" = "200"
-        env:
-          WEB_URL: ${{ secrets.WEB_URL }}
