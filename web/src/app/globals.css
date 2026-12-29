@@ -81,7 +81,12 @@
   --color-mirai-surface-tag: #e4ece1;
   --color-mirai-surface-warm: #eae6dd; /* 注意書きの面（黄土に寄せたベージュ） */
 
-  /* 深緑（フッターのベタ塗り・切替スイッチのON・会期の状態ピル） */
+  /*
+   * 深緑（フッターのベタ塗り・切替スイッチのON・会期の状態ピル・ロゴのタイルの地）
+   * ロゴは SVG と書き出した画像に同じ値を直接書いてある（CSS 変数を読めないため）。
+   * 変えたら web/public/img/logo.svg と、そこから作る
+   * icons/pwa/ の4枚・img/ogp-logo.png・ogp.jpg も作り直すこと。
+   */
   --color-mirai-green: #29452f;
   --color-mirai-footer-text: #ffffff; /* 深緑の上で 10.6:1 */
   --color-mirai-footer-link: #e8efe6; /* 9.0:1 */

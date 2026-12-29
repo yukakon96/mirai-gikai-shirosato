@@ -80,6 +80,40 @@ describe("brandColors", () => {
   });
 });
 
+/**
+ * ロゴも CSS 変数を読めないので、同じ色を SVG に直接書いている。
+ * しかも SVG から書き出した PNG/JPG が6枚あり、ズレても画面では気づきにくい。
+ * （タイルの地は --primary ではなく --color-mirai-green。brand.ts の注記を参照）
+ */
+describe("logo.svg", () => {
+  const globalsCss = readFileFromWebRoot("src/app/globals.css");
+  const logoSvg = readFileFromWebRoot("public/img/logo.svg");
+
+  /** `<rect ... fill="#xxxxxx"/>` の塗り色（タイルの地） */
+  function readTileFill(svg: string): string | undefined {
+    return svg.match(/<rect[^>]*fill="([^"]+)"/)?.[1].toLowerCase();
+  }
+
+  /** `<g fill="#xxxxxx">` の塗り色をすべて拾う（穂） */
+  function readGrainFills(svg: string): string[] {
+    return [...svg.matchAll(/<g\s+fill="([^"]+)"/g)].map((m) =>
+      m[1].toLowerCase()
+    );
+  }
+
+  it("タイルの地が globals.css の --color-mirai-green と一致する", () => {
+    const green = readThemeVariable(globalsCss, "color-mirai-green");
+
+    expect(readTileFill(logoSvg)).toBe(green?.toLowerCase());
+  });
+
+  it("穂の金が gradientStart と一致する", () => {
+    expect(readGrainFills(logoSvg)).toContain(
+      brandColors.gradientStart.toLowerCase()
+    );
+  });
+});
+
 describe("brandGradient", () => {
   it("グラデーションの両端に brandColors の値を使う", () => {
     expect(brandGradient).toContain(brandColors.gradientStart);

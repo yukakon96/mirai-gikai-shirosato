@@ -12,6 +12,11 @@
  *   - web/public/manifest.json の `theme_color`
  *   - web/public/icons/ 配下の SVG に直接書かれた塗り色
  *
+ * ★ ロゴだけは primary と連動しません。
+ *   web/public/img/logo.svg と、そこから書き出した画像（icons/pwa/ の4枚・
+ *   img/ogp-logo.png・ogp.jpg）のタイルの地は globals.css の
+ *   `--color-mirai-green`、穂の金は下の `gradientStart` と同じ値です。
+ *
  * @see FORK_GUIDELINES.md 4. カラーテーマの変更
  */
 export const brandColors = {

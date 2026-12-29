@@ -2,7 +2,12 @@
   サイトロゴ（みらい議会＠城里町）
 
   城里町の稲穂をかたどったマーク。地は深緑、穂の下2つだけ稲穂の金。
-  色を変えるときは web/src/config/brand.ts と globals.css も合わせること。
+  地の #29452F は globals.css の --color-mirai-green、
+  金の #F0CF85 は --color-mirai-gradient-start（brand.ts の gradientStart）と
+  同じ値。SVG は CSS 変数を読めないので直接書いている。
+  ボタン等の --primary（黄土）とは連動しない。
+  どちらかを変えたら、このファイルと、ここから書き出した画像
+  （web/public/icons/pwa/ の4枚・img/ogp-logo.png・ogp.jpg）も作り直すこと。
   @see FORK_GUIDELINES.md 2. ロゴの変更
 -->
 <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ロゴ">
