@@ -81,7 +81,7 @@
   --color-mirai-surface-tag: #e4ece1;
   --color-mirai-surface-warm: #eae6dd; /* 注意書きの面（黄土に寄せたベージュ） */
 
-  /* 深緑（フッターのベタ塗り・切替スイッチのON） */
+  /* 深緑（フッターのベタ塗り・切替スイッチのON・会期の状態ピル） */
   --color-mirai-green: #29452f;
   --color-mirai-footer-text: #ffffff; /* 深緑の上で 10.6:1 */
   --color-mirai-footer-link: #e8efe6; /* 9.0:1 */
